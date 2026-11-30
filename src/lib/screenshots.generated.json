@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-11-23T17:40:07.394Z",
+	"generatedAt": "2026-11-30T18:42:51.320Z",
 	"projects": {
 		"cariari-pintor": {
 			"desktop": {
@@ -13,7 +13,7 @@
 				"webp": "/screenshots/cariari-pintor/desktop-full.webp",
 				"avif": "/screenshots/cariari-pintor/desktop-full.avif",
 				"width": 1200,
-				"height": 3375,
+				"height": 3393,
 				"alt": "Cariari Pintor — desktop full view"
 			},
 			"tablet": {
