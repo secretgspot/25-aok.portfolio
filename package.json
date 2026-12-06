@@ -19,6 +19,8 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
 		"screenshots": "node scripts/capture-screenshots.js",
+		"normalize:logos": "node scripts/normalize-logos.mjs",
+		"verify": "node scripts/verify-feedback.mjs",
 		"clean:all": "rimraf .svelte-kit node_modules"
 	},
 	"devDependencies": {
@@ -35,6 +37,8 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
+		"@fontsource-variable/alegreya": "^5.3.0",
+		"@fontsource/alegreya-sans": "^5.3.0",
 		"nodemailer": "^10.6.1",
 		"open-props": "^1.7.23"
 	}

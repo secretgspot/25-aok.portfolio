@@ -2,16 +2,20 @@
 
 [25-aok-portfolio.vercel.app](https://25-aok-portfolio.vercel.app)
 
-A small portfolio that lists recent projects, shows generated screenshots, embeds a
-live preview of each deployment, and includes a contact form.
+A work-first portfolio built as a vitrine: warm ink, bone, and brass, with every
+project presented as a full-width plate of real screenshots and a four-part case
+study. The home hero rotates through the four builds on each load (never the same one
+twice in a row), while link previews keep Cariari Agency as the flagship. The
+136-mark logo easter egg is still here, but it is no longer the front door.
 
 ## Tech stack
 
 - [SvelteKit](https://svelte.dev/docs/kit) 3 + Svelte 5 (runes)
 - [Vite](https://vite.dev) 8
 - [Open Props](https://open-props.style) design tokens
+- Alegreya (display) + Alegreya Sans (body) via Fontsource
 - [Nodemailer](https://nodemailer.com) for the contact form (Gmail SMTP)
-- Playwright + Sharp for automated screenshots
+- Playwright + Sharp for automated screenshots and logo normalization
 
 ## Requirements
 
@@ -25,7 +29,16 @@ npm run dev        # dev server
 npm run check      # svelte-check + generated types
 npm run build      # production build
 npm run preview    # preview the production build
+npm run verify     # Playwright checks against the running preview
+npm run screenshots
+npm run normalize:logos
 ```
+
+`npm run verify` expects `npm run preview` to be running on
+`http://localhost:4173` (override with `BASE_URL`). It checks the header and
+settings, the featured build and work plates, every detail page's case study and
+live-preview facade, the sitemap, mobile overflow, and dark mode, and writes
+screenshots to `.verify-shots/`.
 
 ## Environment variables
 
@@ -43,20 +56,83 @@ the server through `$app/env/private`.
 
 ## Project data
 
-`src/lib/projects.json` only needs presentation data:
+`src/lib/projects.json` holds presentation and case-study copy:
 
 ```json
 {
 	"title": "Cariari Agency",
 	"slug": "cariari-agency",
 	"url": "https://25-cariari-agency.vercel.app",
-	"logo": "https://25-cariari-agency.vercel.app/logo/logo_minimal_gold.svg",
-	"summary": "A real estate listing platform for browsing, mapping, and managing properties."
+	"logo": "/logos/projects/cariari-agency.webp",
+	"darkMark": false,
+	"summary": "A map-first property platform for Cariari, Costa Rica — built to list from the field and browse by location.",
+	"details": {
+		"client": "Cariari Agency",
+		"technologies": ["SvelteKit", "Svelte 5", "Supabase", "MapLibre", "Nodemailer"],
+		"role": "Design & development",
+		"kind": "Client work",
+		"brief": "Cariari Agency sells property in Cariari and La Asunción de Heredia, where location is the first thing buyers ask about.",
+		"approach": "Lead with the map, not the list. Filtering, previews, and detail all orbit a live MapLibre map.",
+		"built": "A SvelteKit and Supabase platform with map browsing, field listing tools, printable QR flyers, and a public listings API.",
+		"outcome": "One system now covers the whole arc: capture, publish, print, and receive the inquiry in the same place.",
+		"capabilities": ["Map-first search", "Field listing flow", "Printable QR flyers", "Public listings API"]
+	}
 }
 ```
 
-Optional `details` (`client`, `year`, `technologies`) are rendered on the detail page.
-Screenshots are **not** stored here — they are generated.
+`role`, `kind`, `brief`, `approach`, `built`, `outcome`, and `capabilities` are
+optional, but the detail route expects the narrative fields to make the case study
+useful. Keep them evidence-based; do not invent metrics or testimonials.
+`darkMark: true` lifts a project mark in dark mode when its ink would otherwise
+disappear on the page.
+
+Project logos live in `static/logos/projects/` as 256×256 WebP on transparent
+backgrounds and sit directly on the page background. `npm run normalize:logos`
+trims the transparent padding from every mark (project set and the 136 header
+variants), centers it on a square with a 4% margin, and writes it back, so the
+artwork fills its box instead of floating in empty canvas. Dates are kept out of
+project data on purpose: each build is maintained, so a hardcoded year ages it.
+
+Screenshots are **not** stored in this file — they are generated.
+
+## Brand mark
+
+`static/logos/` holds the 136 AOK variants. The header mark links home; on `/` a
+click shuffles to another variant (the easter egg), while every other page uses it
+to navigate home. The anchor carries the hidden `AOK — Design & development` text
+for crawlers, so the brand stays readable to search engines without a visible
+wordmark. Appearance and sound live in the separate settings trigger, not behind
+the mark. Marks are deepened in light mode so they read on bone; on ink they keep
+their original color, with a small brightness lift for the darkest variants. No
+tile or shadow sits behind a mark.
+
+## Sound and haptics
+
+Sound effects and haptics are **off by default** and saved per device in
+`localStorage`. Every link, button and form field has a cue, and the two modules
+share one vocabulary so the sound and the buzz always match:
+
+| Interaction | Sound | Haptic |
+| --- | --- | --- |
+| Section links, back, pagers, back-to-top | `swipe` | `swipe` |
+| Project entries (plates and featured) | `card` | `basic` |
+| Brand mark | `logo` | `logo` |
+| Settings, theme, device and form-field clicks | `tick` | `tick` |
+| Outbound project link | `click` | `click` |
+| Open live preview | `live_instance` | `live_instance` |
+| Close live preview | `close` | `close` |
+| Send message | `send` | `send` |
+| Message sent | `success` | `success` |
+| Form error | `warning` | `warning` |
+
+The submit button's cue fires from the form submit handler, so pressing Enter gets
+it too. Enabling either switch confirms immediately with a chime or buzz so the
+setting can be verified on the spot.
+
+Web Audio is unlocked on the first gesture (Safari and iOS refuse to start audio
+outside one). Haptics use the Vibration API, which only exists on Android-class
+browsers with a vibration motor — iOS Safari and desktops cannot vibrate, and the
+settings panel says so. On iPhone, the silent switch also mutes Web Audio.
 
 ## Screenshots
 
@@ -71,13 +147,15 @@ npm run screenshots -- --only=cariari-agency
 ```
 
 Commit the generated images and manifest so deploys do not need a browser. The
-`Screenshots` GitHub workflow refreshes them weekly, and components fall back to a
-gradient + logo card when a project has no screenshots yet.
+`Screenshots` workflow refreshes them weekly. Detail pages use the desktop and
+mobile captures as the poster of the live hero frame, then swap that frame for
+the deployed site on demand — same interaction, one memorable moment. Components
+fall back to a gradient + logo panel when a project has no screenshots yet.
 
 ## Deployment
 
-The app deploys to Vercel with `@sveltejs/adapter-vercel` (`nodejs24.x`). Detail pages
-and `sitemap.xml` are prerendered at build time; the home page is server-rendered
-because it hosts the contact form action.
+The app deploys to Vercel with `@sveltejs/adapter-vercel` (`nodejs24.x`). Detail
+pages and `sitemap.xml` are prerendered at build time; the home page is
+server-rendered because it hosts the contact form action.
 
 Set `SMTP_USER` and `SMTP_PASS` in the Vercel project before deploying.

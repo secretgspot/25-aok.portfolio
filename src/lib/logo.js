@@ -1,5 +1,12 @@
 const LOGO_COUNT = 136;
 
+// Marks whose ink is dark enough to lose contrast on the ink background.
+// They get a thin bone rim in dark mode; light marks do not need one.
+const DARK_LOGOS = new Set([
+	1, 10, 27, 29, 40, 45, 48, 76, 81, 82, 88, 93, 94, 96, 97, 98, 99, 103, 106, 107, 108, 109,
+	110, 111, 112, 118, 120, 123, 124, 126, 136
+]);
+
 /** @param {number} index */
 function srcFor(index) {
 	return `/logos/logo_${index + 1}.webp`;
@@ -19,6 +26,14 @@ export function logoSrcFor(pathname) {
 	}
 
 	return srcFor(hash % LOGO_COUNT);
+}
+
+/**
+ * @param {string} src
+ */
+export function isDarkLogo(src) {
+	const match = src.match(/logo_(\d+)\.webp$/);
+	return match ? DARK_LOGOS.has(Number(match[1])) : false;
 }
 
 /**

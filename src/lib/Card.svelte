@@ -1,13 +1,15 @@
 <script>
-	import { primaryScreenshot } from '#lib/projects.js';
+	import ProjectFrame from '#lib/ProjectFrame.svelte';
 	import { sound } from '#lib/audio.js';
 	import { buzz } from '#lib/vibrate.js';
 
-	/** @type {{ project: import('#lib/projects.js').Project, priority?: boolean }} */
-	let { project, priority = false } = $props();
+	/** @type {{ project: import('#lib/projects.js').Project, index: number }} */
+	let { project, index } = $props();
 
-	// Pointer-tracking tilt + glare. Gated to fine pointers and skipped when the
-	// user prefers reduced motion; everything else (lift, border, shadow) is CSS.
+	const details = $derived(project.details ?? {});
+	const flip = $derived(index % 2 === 1);
+	const number = $derived(String(index + 1).padStart(2, '0'));
+
 	/** @type {{ fine: boolean, reduced: boolean } | null} */
 	let capabilities = null;
 
@@ -28,201 +30,203 @@
 
 		const el = /** @type {HTMLElement} */ (event.currentTarget);
 		const rect = el.getBoundingClientRect();
-		const x = (event.clientX - rect.left) / rect.width;
-		const y = (event.clientY - rect.top) / rect.height;
 
-		// "Pressed at the cursor": the point under the pointer recedes, so the
-		// tilt is positive above/left of center and negative below/right.
-		el.style.setProperty('--tilt-x', `${((0.5 - y) * 8).toFixed(2)}deg`);
-		el.style.setProperty('--tilt-y', `${((x - 0.5) * 10).toFixed(2)}deg`);
-		el.style.setProperty('--px', `${(x * 100).toFixed(1)}%`);
-		el.style.setProperty('--py', `${(y * 100).toFixed(1)}%`);
+		el.style.setProperty('--mx', `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+		el.style.setProperty('--my', `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
 	}
 
 	/** @param {PointerEvent} event */
 	function onPointerLeave(event) {
 		const el = /** @type {HTMLElement} */ (event.currentTarget);
-		for (const name of ['--tilt-x', '--tilt-y', '--px', '--py']) {
-			el.style.removeProperty(name);
-		}
+		el.style.removeProperty('--mx');
+		el.style.removeProperty('--my');
 	}
 </script>
 
 <a
+	class="plate"
+	class:flip
 	href="/{project.slug}"
-	class="card-link"
-	style="--vt-name: project-{project.slug}"
+	aria-label="View {project.title}"
 	onpointermove={onPointerMove}
 	onpointerleave={onPointerLeave}
 	use:sound={'card'}
 	use:buzz={'basic'}>
-	<article class="card">
-		<div class="media"></div>
+	<div class="plate-frame">
+		<ProjectFrame {project} />
+	</div>
 
-		<div class="body">
-			<header>
-				{#if project.logo}
-					<img
-						src={project.logo}
-						alt=""
-						class="logo"
-						width="48"
-						height="48"
-						loading="lazy"
-						decoding="async" />
-				{/if}
-				<h2>{project.title}</h2>
-			</header>
+	<div class="plate-body">
+		<p class="plate-index">
+			<span>{number}</span>
+			<span class="plate-kind">{details.kind ?? 'Selected work'}</span>
+		</p>
 
-			<p class="summary">{project.summary}</p>
-
-			{#if project.details?.year}
-				<footer>
-					<time datetime={String(project.details.year)}>{project.details.year}</time>
-				</footer>
-			{/if}
+		<div class="plate-title">
+			<span class="logo-tile">
+				<img
+					class="project-mark"
+					class:lift={project.darkMark}
+					src={project.logo}
+					alt=""
+					width="48"
+					height="48"
+					loading="lazy"
+					decoding="async" />
+			</span>
+			<h2>{project.title}</h2>
 		</div>
-	</article>
+
+		<p class="plate-summary">{project.summary}</p>
+
+		<div class="plate-foot">
+			<span class="tech">
+				{details.technologies?.join(' · ') ?? 'Web build'}
+			</span>
+			<span class="link-arrow">View case study <span aria-hidden="true">→</span></span>
+		</div>
+	</div>
 </a>
 
 <style>
-	.card-link {
-		display: block;
-		inline-size: 100%;
-		block-size: 100%;
+	.plate {
+		display: grid;
+		grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+		gap: clamp(2rem, 6vw, 5.5rem);
+		align-items: center;
+		padding-block: clamp(2.75rem, 6vw, 5.5rem);
 		color: inherit;
 		text-decoration: none;
-		border-radius: var(--radius-3);
-		container-type: inline-size;
-		view-transition-name: var(--vt-name);
-		perspective: 1100px;
 	}
 
-	.card {
+	.plate.flip .plate-frame {
+		order: 2;
+	}
+
+	.plate-frame {
 		position: relative;
-		display: grid;
-		grid-template-rows: auto 1fr auto;
-		block-size: 100%;
-		border: var(--border-size-1) solid var(--surface-4);
-		border-radius: inherit;
-		background: var(--surface-1);
-		overflow: hidden;
-		box-shadow: var(--shadow-2);
-		--tilt-x: var(--tilt-x, 0deg); /* Use fallback */
-		--tilt-y: var(--tilt-y, 0deg); /* Use fallback */
-		transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-		transition:
-			translate 0.3s var(--ease-out-3),
-			scale 0.15s var(--ease-out-3),
-			box-shadow 0.3s var(--ease-out-3),
-			border-color 0.3s,
-			transform 0.25s var(--ease-out-3);
+		transition: translate 0.35s var(--ease-out-3);
 	}
 
-	/* Subtle screenshot as background - image path from project's primary screenshot */
-	.card .media {
-		position: absolute;
-		inset: 0;
-		background: color-mix(in oklab, var(--surface-1) 90%, var(--surface-0));
-		overflow: hidden;
-		pointer-events: none;
-	}
-
-	.card::after {
+	/* The spotlight follows the pointer instead of tilting the card. */
+	.plate-frame::after {
 		content: '';
 		position: absolute;
 		inset: 0;
+		border-radius: var(--radius-plate);
 		background: radial-gradient(
-			circle at var(--px, 50%) var(--py, 50%),
-			rgb(255 255 255 / 0.1),
-			transparent 60%
+			circle at var(--mx, 50%) var(--my, 50%),
+			rgb(255 255 255 / 0.16),
+			transparent 58%
 		);
 		opacity: 0;
 		transition: opacity 0.3s var(--ease-out-3);
 		pointer-events: none;
 	}
 
-	/* Glare follows the pointer via --px/--py (set on the link, inherited here). */
-	.card-link:hover .card::after {
-		opacity: 1;
-	}
-
-	.body {
+	.plate-body {
 		display: grid;
 		gap: var(--size-3);
-		align-content: start;
-		padding: var(--size-4);
-		inset: auto 0 0 0; /* Position content above the background */
+		max-inline-size: 34rem;
 	}
 
-	header {
+	.plate-index {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--size-3);
+		padding-block-end: var(--size-2);
+		color: var(--brass-deep);
+		font-size: 0.82rem;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.08em;
+	}
+
+	.plate-kind {
+		color: var(--text-2);
+		font-weight: 500;
+		letter-spacing: 0.02em;
+	}
+
+	.plate-title {
 		display: flex;
 		align-items: center;
 		gap: var(--size-3);
 	}
 
-	.logo {
-		flex: none;
-		inline-size: 48px;
-		block-size: 48px;
-		object-fit: contain;
+	.plate-title h2 {
+		font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
 	}
 
-	h2 {
-		margin: 0;
-		font-size: var(--font-size-2);
-		text-wrap: balance;
-	}
-
-	.summary {
-		margin: 0;
+	.plate-summary {
 		color: var(--text-2);
-		text-wrap: pretty;
+		font-size: 1.05rem;
 	}
 
-	footer {
+	.plate-foot {
 		display: flex;
-		justify-content: flex-end;
-		font-size: var(--font-size-0);
+		flex-wrap: wrap;
+		align-items: end;
+		justify-content: space-between;
+		gap: var(--size-3);
+		margin-block-start: var(--size-2);
+		padding-block-start: var(--size-3);
+	}
+
+	.tech {
 		color: var(--text-2);
-		font-variant-numeric: tabular-nums;
+		font-size: 0.85rem;
+		letter-spacing: 0.02em;
+	}
+
+	.link-arrow {
+		color: var(--text-1);
+		font-size: 0.95rem;
+	}
+
+	.link-arrow span {
+		color: var(--brass-deep);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		.card-link:hover .card {
-			translate: 0 -4px;
-			border-color: var(--brand);
-			box-shadow: var(--shadow-5);
+		.plate:hover .plate-frame {
+			translate: 0 -5px;
 		}
 
-		/* Increase glare opacity on hover */
-		.card-link:hover .card::after {
-			opacity: 0.3;
+		.plate:hover .plate-frame::after {
+			opacity: 1;
 		}
 
-		/* Pressed: the lift collapses and the card sinks slightly under the finger. */
-		.card-link:active .card {
-			translate: 0 -1px;
-			scale: 0.985;
-			box-shadow: var(--shadow-3);
+		.plate:hover .link-arrow span {
+			translate: 4px 0;
 		}
 	}
 
-	.card-link:focus-visible {
-		outline: 3px solid var(--accent);
-		outline-offset: 3px;
+	.plate:focus-visible {
+		outline: 2px solid var(--focus);
+		outline-offset: 8px;
 	}
 
-	@container (max-width: 19rem) {
-		header {
-			flex-direction: column;
-			align-items: flex-start;
+	@media (max-width: 58rem) {
+		.plate,
+		.plate.flip {
+			grid-template-columns: 1fr;
+			gap: var(--size-5);
+		}
+
+		.plate.flip .plate-frame {
+			order: 0;
+		}
+
+		.plate-body {
+			max-inline-size: none;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.card,
-		.card::after {
+		.plate-frame,
+		.plate-frame::after {
 			transition: none;
 		}
 	}

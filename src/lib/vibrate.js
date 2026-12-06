@@ -17,13 +17,23 @@ export const vibratePatterns = {
 	warning: [150, 100, 150, 100, 150]
 };
 
+/** True when the browser exposes the Vibration API (mostly Android). */
+export function canVibrate() {
+	return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+}
+
 /**
  * @param {number | number[]} pattern
  * @returns {boolean}
  */
 export function vibrate(pattern) {
-	if (typeof navigator === 'undefined' || !('vibrate' in navigator)) return false;
-	return navigator.vibrate(pattern);
+	if (!canVibrate()) return false;
+
+	try {
+		return navigator.vibrate(pattern);
+	} catch {
+		return false;
+	}
 }
 
 /** @param {string} [patternName] */
@@ -41,15 +51,18 @@ export function vibrateButton(patternName = 'click') {
 export function buzz(node, pattern = 'click') {
 	const handleClick = () => vibrateButton(pattern);
 
+	node.dataset.haptic = pattern;
 	node.addEventListener('click', handleClick, true);
 
 	return {
 		/** @param {string} next */
 		update(next) {
 			pattern = next;
+			node.dataset.haptic = next;
 		},
 		destroy() {
 			node.removeEventListener('click', handleClick, true);
+			delete node.dataset.haptic;
 		}
 	};
 }

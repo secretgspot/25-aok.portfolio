@@ -1,125 +1,165 @@
 <script>
+	import { sound } from '#lib/audio.js';
+	import { projects } from '#lib/projects.js';
+	import { buzz } from '#lib/vibrate.js';
+
 	/** @type {{ project: import('#lib/projects.js').Project }} */
 	let { project } = $props();
 
+	const details = $derived(project.details ?? {});
+	const index = $derived(projects.findIndex((entry) => entry.slug === project.slug));
+	const number = $derived(String(index + 1).padStart(2, '0'));
+	const total = $derived(String(projects.length).padStart(2, '0'));
 	const host = $derived(new URL(project.url).host);
 </script>
 
-<aside class="details" aria-labelledby="project-title">
-	<div class="intro">
-		<div class="head">
-			{#if project.logo}
-				<img src={project.logo} alt="" class="client-logo" width="56" height="56" decoding="async" />
-			{/if}
-			<h1 id="project-title">{project.title}</h1>
+<header class="case-head shell">
+	<p class="kicker">{details.kind ?? 'Selected work'} <span>·</span> {number} / {total}</p>
+
+	<div class="head-main">
+		<div class="title-row">
+			<img
+				class="project-logo project-mark"
+				class:lift={project.darkMark}
+				src={project.logo}
+				alt=""
+				width="64"
+				height="64"
+				decoding="async" />
+			<h1>{project.title}</h1>
 		</div>
 
-		<p class="summary">{project.summary}</p>
+		<p class="lede">{project.summary}</p>
 	</div>
 
-	{#if project.details}
-		<dl>
-			{#if project.details.client}
-				<div><dt>Client</dt><dd>{project.details.client}</dd></div>
-			{/if}
-			{#if project.details.year}
-				<div><dt>Year</dt><dd>{project.details.year}</dd></div>
-			{/if}
-			{#if project.details.technologies?.length}
-				<div><dt>Tech</dt><dd>{project.details.technologies.join(', ')}</dd></div>
-			{/if}
-			<div>
-				<dt>URL</dt>
-				<dd>
-					<a href={project.url} target="_blank" rel="noopener noreferrer">{host}</a>
-				</dd>
+	<dl class="meta">
+		{#if details.role}
+			<div><dt>Role</dt><dd>{details.role}</dd></div>
+		{/if}
+		{#if details.client}
+			<div><dt>Client</dt><dd>{details.client}</dd></div>
+		{/if}
+		{#if details.technologies?.length}
+			<div class="meta-stack">
+				<dt>Stack</dt>
+				<dd>{details.technologies.join(' · ')}</dd>
 			</div>
-		</dl>
-	{/if}
-</aside>
+		{/if}
+		<div class="meta-live">
+			<dt>Live</dt>
+			<dd>
+				<a
+					href={project.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					use:sound={'click'}
+					use:buzz={'click'}>{host} ↗</a>
+			</dd>
+		</div>
+	</dl>
+</header>
 
 <style>
-	.details {
+	.case-head {
 		display: grid;
-		gap: var(--size-5);
-		margin-inline: var(--size-4);
-		padding: var(--size-5);
-		border-radius: var(--radius-3);
-		background: var(--brand);
-		color: var(--surface-1);
+		grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 0.5fr);
+		gap: var(--size-4) clamp(2rem, 5vw, 4rem);
+		align-items: end;
+		padding-block: clamp(1.75rem, 4vw, 3.25rem) clamp(1.25rem, 2.5vw, 2rem);
 	}
 
-	.intro {
+	.kicker {
+		grid-column: 1 / -1;
+	}
+
+	.kicker span {
+		color: var(--text-2);
+	}
+
+	.head-main {
 		display: grid;
 		gap: var(--size-3);
-		align-content: start;
 	}
 
-	.head {
+	.title-row {
 		display: flex;
 		align-items: center;
-		gap: var(--size-3);
+		gap: clamp(1rem, 2.5vw, 2rem);
 	}
 
-	.client-logo {
+	.project-logo {
 		flex: none;
-		inline-size: 56px;
-		block-size: 56px;
+		inline-size: 3.25rem;
+		block-size: 3.25rem;
 		object-fit: contain;
 	}
 
 	h1 {
-		margin: 0;
-		font-size: var(--font-size-4);
-		text-wrap: balance;
+		font-size: clamp(2.8rem, 1.8rem + 4.2vw, 5.4rem);
+		line-height: 0.96;
 	}
 
-	dl {
+	.lede {
+		max-inline-size: 52ch;
+		color: var(--text-2);
+		font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+		line-height: 1.5;
+	}
+
+	.meta {
 		display: grid;
-		gap: var(--size-2);
-		align-content: start;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--size-3) var(--size-4);
 		margin: 0;
-		padding: 0;
+		padding-block-start: var(--size-3);
+		align-content: end;
 	}
 
-	dl div {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--size-2);
+	.meta div {
+		display: grid;
+		gap: 0.2rem;
+		align-content: start;
+	}
+
+	.meta-stack,
+	.meta-live {
+		grid-column: 1 / -1;
 	}
 
 	dt {
-		min-inline-size: 5ch;
-		color: color-mix(in oklab, var(--surface-1) 74%, transparent);
-		font-size: var(--font-size-0);
+		color: var(--text-2);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
 		text-transform: uppercase;
-		letter-spacing: 0.05em;
 	}
 
 	dd {
 		margin: 0;
+		font-size: 0.92rem;
 	}
 
-	a {
-		color: inherit;
-		text-underline-offset: 0.2em;
+	.meta a {
+		text-underline-offset: 0.18em;
 	}
 
-	a:hover {
-		text-decoration-thickness: 2px;
+	@media (max-width: 62rem) {
+		.case-head {
+			grid-template-columns: 1fr;
+			align-items: start;
+		}
+
+		.meta {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			max-inline-size: 40rem;
+		}
 	}
 
-	.summary {
-		margin: 0;
-		font-size: var(--font-size-1);
-		text-wrap: pretty;
-	}
-
-	@media (min-width: 48rem) {
-		.details {
-			grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-			gap: var(--size-6);
-			padding: var(--size-6);
+	@media (max-width: 46rem) {
+		.title-row {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.75rem;
 		}
 	}
 </style>

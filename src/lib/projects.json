@@ -1,50 +1,128 @@
 [
 	{
-		"title": "Cariari Pintor",
+		"title": "Cariari Agency",
+		"slug": "cariari-agency",
+		"url": "https://25-cariari-agency.vercel.app",
+		"logo": "/logos/projects/cariari-agency.webp",
+		"summary": "A map-first property platform for Cariari, Costa Rica — built to list from the field and browse by location.",
+		"details": {
+			"client": "Cariari Agency",
+			"technologies": [
+				"SvelteKit",
+				"Svelte 5",
+				"Supabase",
+				"MapLibre",
+				"Nodemailer"
+			],
+			"role": "Design & development",
+			"kind": "Client work",
+			"brief": "Cariari Agency sells property in Cariari and La Asunción de Heredia, where location is the first thing buyers ask about. A flat listings grid made them scroll and guess. The agency also needed to publish from the field: photographing a house, standing at the yard sign, adding the listing before every detail was known.",
+			"approach": "Lead with the map, not the list. Filtering, previews, and the detail view all orbit a live MapLibre map, so a buyer can move from “near here” to a property without losing context. The second decision was to separate reading from writing: a public, read-only listings API for syndication, and an authenticated Supabase flow for the agency. A listing can start with a photo and a GPS point from a phone, then be enriched later.",
+			"built": "A SvelteKit 3 and Svelte 5 platform with Supabase Postgres, SSR auth, and storage. MapLibre browsing with sale/rent, bed, and price filters, a quick search, a property preview drawer, and full detail pages. Agents get magic-link login, add/edit forms with client-side image compression and one-tap GPS capture, plus printable flyers whose QR codes link back to the listing. Buyer inquiries save to the database and email the listing agent through Nodemailer. A documented REST API exposes paginated, filterable listings, and the sitemap is generated from live data.",
+			"outcome": "One system now covers the whole arc: capture a property in the field, publish it to the map, print a flyer that points back to it, and receive the inquiry in the same place. The public API means the listings can outlive the website.",
+			"capabilities": [
+				"Map-first search",
+				"Field listing flow",
+				"Printable QR flyers",
+				"Inquiry alerts",
+				"Magic-link auth",
+				"Public listings API"
+			]
+		}
+	},
+	{
+		"title": "Cariari Painter",
 		"slug": "cariari-pintor",
 		"url": "https://25-cariaripintor.vercel.app",
-		"logo": "https://25-cariaripintor.vercel.app/assets/logo.svg",
-		"summary": "Single page website for an exterior home painting service in the Cariari area.",
+		"logo": "/logos/projects/cariari-pintor.webp",
+		"summary": "A one-page painting site where the hero is a 3D house you can repaint, price, and send.",
 		"details": {
-			"client": "Cariari Pintor",
-			"year": 2025,
-			"technologies": ["SvelteKit"]
-		}
+			"client": "Cariari Painter",
+			"technologies": [
+				"SvelteKit",
+				"Svelte 5",
+				"Three.js",
+				"Paraglide",
+				"Nodemailer"
+			],
+			"role": "Design & development",
+			"kind": "Client work",
+			"brief": "Exterior painting is sold on colour, but most painter websites ask you to imagine it. Cariari Painter needed a single page that could show the finish, price the job, and start a conversation without a catalogue of stock photos.",
+			"approach": "Turn the hero into a design tool. A procedural 3D house sits behind the wordmark; visitors pick an area band and paint colours and watch the finish change on the walls, then carry that same design into the estimate and the contact form. The page is bilingual with Spanish as the default, because the customer is local and the search happens in Spanish.",
+			"built": "A single-page SvelteKit site built around a Three.js house scene with a custom paint shader, six palette swatches, an area slider, and a quote estimator. Paraglide handles Spanish and English messages; Nodemailer sends the enquiry. The design persists locally and can be restored from a URL. The scene renders on demand, drops to cheaper shadows and DPR on phones, falls back to a CSS backdrop when WebGL fails, and freezes under reduced motion. The contact action has a honeypot and a two-second time trap.",
+			"outcome": "The page no longer asks visitors to imagine the result. They can see their own house colour, get a number, and send the design with the message — so the first conversation starts with a decision instead of a question.",
+			"capabilities": [
+				"3D paint visualiser",
+				"Area estimator",
+				"Bilingual ES / EN",
+				"Shareable design",
+				"Reduced-motion fallback",
+				"Spam-protected form"
+			]
+		},
+		"darkMark": true
 	},
 	{
 		"title": "Cariari Community",
 		"slug": "cariari-community",
 		"url": "https://25-cariari-community.vercel.app",
-		"logo": "https://25-cariari-community.vercel.app/logos/logo_basic_gold.svg",
-		"summary": "A central online hub for the Cariari community, fostering connection, information sharing, and engagement.",
+		"logo": "/logos/projects/cariari-community.webp",
+		"summary": "A neighbourhood hub for notices, events, lost and found, and local services — with one interaction model across all four.",
 		"details": {
 			"client": "Cariari Community",
-			"year": 2025,
-			"technologies": ["SvelteKit", "Open Props", "Supabase"]
-		}
+			"technologies": [
+				"SvelteKit",
+				"Svelte 5",
+				"Supabase",
+				"Postgres",
+				"Storage"
+			],
+			"role": "Design & development",
+			"kind": "Community platform",
+			"brief": "A neighbourhood already had a Facebook group and a WhatsApp thread. What it did not have was one place where a notice, an event, a lost dog, and a recommended plumber could live together and stay findable.",
+			"approach": "Build a small, complete platform rather than a notice board. Every content type gets the same shape — list, detail, comments, owner controls — so residents learn the pattern once. Authentication is required to post, which keeps the front page useful and the admin surface small.",
+			"built": "A SvelteKit and Supabase community hub with four content types: notices, events, lost and found, and services. Each has create, edit, and delete, image upload to Supabase Storage, comments, and owner-only management. There are profiles, registration and login, an admin user list, per-resource JSON endpoints, and an aggregated homepage API. Loads degrade to empty states with timeouts instead of crashing the page. The repo also carries the schema and seed backups, so the community’s data is not trapped in one dashboard.",
+			"outcome": "The same interaction works everywhere: post it, discuss it, manage it. That consistency is what makes a community site feel calm enough for non-technical neighbours — and small enough for one maintainer to keep running.",
+			"capabilities": [
+				"Notices & events",
+				"Lost & found",
+				"Local services",
+				"Item comments",
+				"Profiles & roles",
+				"Moderation"
+			]
+		},
+		"darkMark": true
 	},
 	{
 		"title": "Ad Agency",
 		"slug": "ad-agency",
 		"url": "https://25-ad-agency.vercel.app",
-		"logo": "https://25-ad-agency.vercel.app/logos/logo.svg",
-		"summary": "A small ad management system for sites that share the same local network.",
+		"logo": "/logos/projects/ad-agency.webp",
+		"summary": "A small weighted ad server and admin for a network of local sites — one table, a few endpoints, real counts.",
 		"details": {
 			"client": "Ad Agency",
-			"year": 2025,
-			"technologies": ["SvelteKit", "Open Props", "Drizzle"]
-		}
-	},
-	{
-		"title": "Cariari Agency",
-		"slug": "cariari-agency",
-		"url": "https://25-cariari-agency.vercel.app",
-		"logo": "https://25-cariari-agency.vercel.app/logo/logo_minimal_gold.svg",
-		"summary": "A real estate listing platform for browsing, mapping, and managing properties.",
-		"details": {
-			"client": "Cariari Agency",
-			"year": 2025,
-			"technologies": ["SvelteKit", "Open Props", "Supabase"]
-		}
+			"technologies": [
+				"SvelteKit",
+				"Turso",
+				"Drizzle",
+				"Open Props"
+			],
+			"role": "Design & development",
+			"kind": "Internal tool",
+			"brief": "A small ad operation was running across several local sites on the same network. Each site needed its own creative, and changing a campaign meant editing and redeploying more than one codebase.",
+			"approach": "Make ad serving a tiny product, not a spreadsheet. Ads live in one database with a weight and a status; any site on the network asks a single endpoint for an ad and gets a weighted pick. Requests carry their origin so a site never serves an ad that points back to itself. Admin work stays in one place.",
+			"built": "A SvelteKit admin on Turso (libSQL) with Drizzle. The schema tracks the image, destination, dimensions, weight, impressions, clicks, and active state. The admin supports create, edit, delete, image upload, and live totals. The public ad endpoint returns one weighted, active ad with CORS and no-store headers and excludes creatives pointing at the requesting domain; separate endpoints count impressions and clicks. Login protects the admin, and toasts and a confirm dialog handle the destructive work.",
+			"outcome": "One person can run a rotating pool of ads across several sites, switch creative without touching the sites, and see which ones get clicked. It is deliberately small: the whole product is one table and a few endpoints, because that is all the job needs.",
+			"capabilities": [
+				"Weighted rotation",
+				"Impression & click counts",
+				"Origin-aware exclusion",
+				"Image upload",
+				"CORS ad endpoint",
+				"Admin auth"
+			]
+		},
+		"darkMark": true
 	}
 ]

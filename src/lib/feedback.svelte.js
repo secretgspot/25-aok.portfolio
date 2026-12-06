@@ -5,7 +5,7 @@ const STORAGE_KEY = 'aok:settings';
 /** @typedef {{ theme: 'system' | 'light' | 'dark', sound: boolean, haptics: boolean }} Settings */
 
 /** @type {Settings} */
-const DEFAULTS = { theme: 'system', sound: true, haptics: true };
+const DEFAULTS = { theme: 'system', sound: false, haptics: false };
 
 /** @returns {Settings} */
 function load() {

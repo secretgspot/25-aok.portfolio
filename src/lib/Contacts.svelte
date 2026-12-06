@@ -1,7 +1,8 @@
 <script>
 	import { enhance } from '$app/forms';
 	import { playButtonSound, sound } from '#lib/audio.js';
-	import { buzz } from '#lib/vibrate.js';
+	import { site } from '#lib/site.js';
+	import { buzz, vibrateButton } from '#lib/vibrate.js';
 
 	/** @type {{ form?: { success?: boolean, error?: string, values?: Record<string, string> } }} */
 	let { form } = $props();
@@ -18,166 +19,264 @@
 	});
 </script>
 
-<section class="card" style="max-width: 24rem; width: 100%; margin-block-start: var(--size-4); text-align: center; margin-inline: auto;">
-	{#if success}
-		<div class="success" role="status" tabindex="-1" bind:this={successPanel}>
-			<p class="eyebrow">Message sent</p>
-			<p>I will get back to you as soon as I can.</p>
-			<button
-				type="button"
-				class="again"
-				onclick={() => {
-					success = false;
-					error = '';
-				}}
-				use:sound={'tick'}
-				use:buzz={'tick'}>
-				Send another message
-			</button>
-		</div>
-	{:else}
-		<form
-			method="POST"
-			class="contact-form"
-			use:enhance={() => {
-				sending = true;
-				error = '';
+<section id="contact" class="contact shell" aria-labelledby="contact-title">
+	<div class="contact-intro">
+		<p class="kicker">Contact</p>
+		<h2 id="contact-title">Have something to build?</h2>
+		<p class="lede">
+			Tell me what you're working on. I read every message and reply within one business day.
+		</p>
 
-				return async ({ result, update }) => {
-					sending = false;
+		<dl class="facts">
+			<div><dt>Based in</dt><dd>{site.location} · {site.timezoneLabel}</dd></div>
+			<div><dt>Availability</dt><dd>{site.availability}</dd></div>
+			<div><dt>Best for</dt><dd>Small business sites, platforms, internal tools</dd></div>
+		</dl>
+	</div>
 
-					if (result.type === 'failure') {
-						error = String(result.data?.error ?? 'Something went wrong. Please try again.');
-						await update({ reset: false });
-						return;
-					}
-
-					if (result.type === 'success') {
-						success = true;
-						playButtonSound('sent');
-						return;
-					}
-
-					error = 'Something went wrong. Please try again.';
-				};
-			}}>
-			<div class="field">
-				<label for="name">Name</label>
-				<input
-					id="name"
-					name="name"
-					type="text"
-					autocomplete="name"
-					required
-					minlength="2"
-					maxlength="80"
-					value={form?.values?.name ?? ''} />
-			</div>
-
-			<div class="field">
-				<label for="email">Email</label>
-				<input
-					id="email"
-					name="email"
-					type="email"
-					inputmode="email"
-					autocomplete="email"
-					required
-					maxlength="200"
-					value={form?.values?.email ?? ''} />
-			</div>
-
-			<div class="field">
-				<label for="message">Message</label>
-				<textarea
-					id="message"
-					name="message"
-					rows="6"
-					required
-					minlength="10"
-					maxlength="5000"
-					aria-describedby="message-hint">{form?.values?.message ?? ''}</textarea>
-				<p id="message-hint" class="hint">10–5,000 characters.</p>
-			</div>
-
-			<div class="honeypot" aria-hidden="true">
-				<label for="company">Company</label>
-				<input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
-			</div>
-
-			{#if error}
-				<p class="error" role="alert">{error}</p>
-			{/if}
-
-			<div class="actions">
-				<button type="submit" disabled={sending} use:sound={'send'} use:buzz={'basic'}>
-					{#if sending}Sending…{:else}Send message{/if}
+	<div class="form-panel">
+		{#if success}
+			<div class="success" role="status" tabindex="-1" bind:this={successPanel}>
+				<p class="kicker">Sent</p>
+				<h3>Message sent</h3>
+				<p>I'll reply from my own address within one business day.</p>
+				<button
+					type="button"
+					class="btn btn-ghost again"
+					onclick={() => {
+						success = false;
+						error = '';
+					}}
+					use:sound={'tick'}
+					use:buzz={'tick'}>
+					Send another message
 				</button>
 			</div>
-		</form>
-	{/if}
+		{:else}
+			<form
+				method="POST"
+				class="contact-form"
+				aria-busy={sending}
+				use:enhance={() => {
+					sending = true;
+					error = '';
+					playButtonSound('send');
+					vibrateButton('send');
+
+					return async ({ result, update }) => {
+						sending = false;
+
+						if (result.type === 'failure') {
+							error = String(result.data?.error ?? 'Something went wrong. Please try again.');
+							playButtonSound('warning');
+							vibrateButton('warning');
+							await update({ reset: false });
+							return;
+						}
+
+						if (result.type === 'success') {
+							success = true;
+							playButtonSound('success');
+							vibrateButton('success');
+							return;
+						}
+
+						error = 'Something went wrong. Please try again.';
+						playButtonSound('warning');
+						vibrateButton('warning');
+					};
+				}}>
+				<div class="field-row">
+					<div class="field">
+						<label for="name">Name</label>
+						<input
+							id="name"
+							name="name"
+							type="text"
+							autocomplete="name"
+							required
+							minlength="2"
+							maxlength="80"
+							value={form?.values?.name ?? ''}
+							use:sound={'tick'}
+							use:buzz={'tick'} />
+					</div>
+
+					<div class="field">
+						<label for="email">Email</label>
+						<input
+							id="email"
+							name="email"
+							type="email"
+							inputmode="email"
+							autocomplete="email"
+							spellcheck="false"
+							required
+							maxlength="200"
+							value={form?.values?.email ?? ''}
+							use:sound={'tick'}
+							use:buzz={'tick'} />
+					</div>
+				</div>
+
+				<div class="field">
+					<label for="message">Message</label>
+					<textarea
+						id="message"
+						name="message"
+						rows="5"
+						required
+						minlength="10"
+						maxlength="5000"
+						aria-describedby="message-hint"
+						use:sound={'tick'}
+						use:buzz={'tick'}>{form?.values?.message ?? ''}</textarea>
+					<p id="message-hint" class="hint">A sentence or two is enough. 10–5,000 characters.</p>
+				</div>
+
+				<div class="honeypot" aria-hidden="true">
+					<label for="company">Company</label>
+					<input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+				</div>
+
+				{#if error}
+					<p class="error" role="alert">{error}</p>
+				{/if}
+
+				<div class="form-foot">
+					<button type="submit" class="btn submit" disabled={sending}>
+						{#if sending}Sending…{:else}Send message <span aria-hidden="true">→</span>{/if}
+					</button>
+
+					<p class="fineprint">Your details are only used to reply to this message.</p>
+				</div>
+			</form>
+		{/if}
+	</div>
 </section>
 
 <style>
-	.card {
-		--radius: var(--radius-2);
+	.contact {
+		display: grid;
+		grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+		gap: clamp(2.5rem, 7vw, 6rem);
+		align-items: start;
+		padding-block: clamp(3.5rem, 8vw, 7rem);
 	}
 
-	
+	.contact-intro {
+		display: grid;
+		gap: var(--size-3);
+	}
+
+	.contact-intro h2 {
+		font-size: clamp(2.4rem, 1.5rem + 3.2vw, 4.2rem);
+	}
+
+	.lede {
+		max-inline-size: 38ch;
+		color: var(--text-2);
+		font-size: 1.1rem;
+	}
+
+	.facts {
+		display: grid;
+		gap: var(--size-3);
+		margin: var(--size-4) 0 0;
+		padding-block-start: var(--size-4);
+	}
+
+	.facts div {
+		display: grid;
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		gap: var(--size-2);
+		align-items: baseline;
+	}
+
+	dt {
+		color: var(--text-2);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	dd {
+		margin: 0;
+		font-size: 0.95rem;
+	}
+
+	.form-panel {
+		padding: 0;
+		border: 0;
+		background: transparent;
+	}
 
 	.contact-form {
-		padding: var(--size-2);
-		gap: var(--size-2);
-		max-inline-size: none;
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.field-row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
 	}
 
 	.field {
 		display: grid;
-		gap: calc(var(--size-1) * 0.5);
-		margin-block: calc(var(--size-2) * 0.5);
+		gap: 0.45rem;
 	}
 
 	label {
-		font-size: calc(var(--font-size-0) * 0.8);
-		color: var(--muted);
-		font-weight: 400;
-		text-align: left;
+		color: var(--text-2);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
 	}
 
 	input,
 	textarea {
 		inline-size: 100%;
-		padding: calc(var(--size-3) * 0.5);
-		border: 1px solid var(--border-1);
-		border-radius: var(--radius-2);
-		background: var(--surface-1);
-		color: var(--text-2);
-		font: calc(var(--font-size-0) * 0.8) inherit;
-		font-size: inherit;
-		field-sizing: content;
-		min-block-size: 2rem;
+		padding: 0.55rem 0;
+		border: 0;
+		border-block-end: 1px solid var(--line-strong);
+		border-radius: 0;
+		background: transparent;
+		color: var(--text-1);
+		font-family: var(--font-body);
+		font-size: 1.1rem;
+		transition:
+			border-color 0.2s,
+			box-shadow 0.2s;
+	}
+
+	input:hover,
+	textarea:hover {
+		border-block-end-color: var(--text-2);
+	}
+
+	input:focus-visible,
+	textarea:focus-visible {
+		outline: none;
+		border-block-end-color: var(--brass);
+		box-shadow: 0 1px 0 var(--brass);
 	}
 
 	textarea {
-		min-block-size: 6rem;
+		min-block-size: 8rem;
 		resize: vertical;
 	}
 
 	input:user-invalid,
 	textarea:user-invalid {
-		border-color: color-mix(in oklab, var(--color-red) 20%, transparent);
-	}
-
-	input:focus-visible,
-	textarea:focus-visible {
-		outline: 1px solid var(--accent);
-		outline-offset: 0.5px;
+		border-block-end-color: var(--color-red);
 	}
 
 	.hint {
-		margin: 0;
-		color: var(--muted);
-		font-size: calc(var(--font-size-0) * 0.7);
+		color: var(--text-2);
+		font-size: 0.75rem;
 	}
 
 	.honeypot {
@@ -190,64 +289,79 @@
 	}
 
 	.error {
-		margin: 0;
-		padding: calc(var(--size-2) * 0.5) calc(var(--size-3) * 0.5);
-		border-inline-start: var(--border-size-1) solid color-mix(in oklab, var(--color-red) 15%, transparent);
+		padding: 0.6rem 0.75rem;
+		border-inline-start: 2px solid var(--color-red);
 		background: color-mix(in oklab, var(--color-red) 10%, transparent);
+		color: var(--text-1);
+		font-size: 0.9rem;
 	}
 
-	.actions {
+	.form-foot {
 		display: flex;
-		justify-content: flex-end;
-		gap: calc(var(--size-3) * 0.5);
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--size-3);
+		margin-block-start: var(--size-1);
 	}
 
-	button {
-		min-inline-size: initial;
-		min-block-size: initial;
-		padding-inline: calc(var(--size-4) * 0.5);
-		border: none;
-		border-radius: var(--radius-2);
-		background: none;
-		color: var(--text);
-		font: calc(var(--font-size-0) * 0.8) inherit;
-		font-weight: 600;
-		box-shadow: none;
-		transition: translate 0.15s var(--ease-out-3);
-		cursor: pointer;
-		text-shadow: 0 1px 2px color-mix(in oklab, black 20%, transparent);
+	.submit {
+		min-inline-size: 12rem;
 	}
 
-	button:hover:not(:disabled) {
-		translate: 0 - calc(var(--size-1) * 0.3);
-	}
-
-	button:active:not(:disabled) {
-		translate: 0 calc(var(--size-1) * 0.3);
-		box-shadow: none;
-	}
-
-	button:disabled {
+	.submit:disabled {
 		cursor: progress;
-		opacity: 0.3;
+		opacity: 0.55;
+	}
+
+	.fineprint {
+		max-inline-size: 26ch;
+		color: var(--text-2);
+		font-size: 0.75rem;
 	}
 
 	.success {
-		padding: calc(var(--size-2) * 0.5);
-		border: none;
-		border-radius: var(--radius-2);
-		background: color-mix(in oklab, var(--surface-1) 98%, transparent);
+		display: grid;
+		gap: var(--size-2);
+		align-content: start;
+		min-block-size: 18rem;
 	}
 
-	.eyebrow {
-		margin: 0 0 calc(var(--size-1) * 0.5);
-		color: var(--muted);
-		font-size: calc(var(--font-size-0) * 0.7);
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+	.success h3 {
+		font-family: var(--font-display);
+		font-size: 2rem;
+		font-weight: 500;
+	}
+
+	.success p {
+		color: var(--text-2);
 	}
 
 	.again {
-		margin-block-start: calc(var(--size-2) * 0.5);
+		justify-self: start;
+		margin-block-start: var(--size-3);
+	}
+
+	@media (min-width: 54.01rem) {
+		.contact-intro {
+			position: sticky;
+			inset-block-start: 2rem;
+		}
+	}
+
+	@media (max-width: 54rem) {
+		.contact {
+			grid-template-columns: 1fr;
+		}
+
+		.facts div {
+			grid-template-columns: 6.5rem minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 34rem) {
+		.field-row {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>

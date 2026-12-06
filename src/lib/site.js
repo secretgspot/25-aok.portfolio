@@ -1,9 +1,13 @@
 export const site = {
-	name: 'AOK Portfolio',
-	title: 'AOK Portfolio — Selected work',
+	name: 'AOK',
+	title: 'AOK — Websites for small businesses in Costa Rica',
 	description:
-		'Selected web projects by AOK: SvelteKit apps, community platforms, and small business websites.',
+		'AOK is a design and development practice in Cariari, Costa Rica, building fast, careful websites and platforms with SvelteKit and Supabase.',
 	url: 'https://25-aok-portfolio.vercel.app',
 	locale: 'en',
-	author: 'AOK'
+	author: 'AOK',
+	location: 'Cariari, Costa Rica',
+	timezone: 'America/Costa_Rica',
+	timezoneLabel: 'GMT-6',
+	availability: 'Available for select projects'
 };

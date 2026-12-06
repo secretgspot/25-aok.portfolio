@@ -13,8 +13,14 @@ import generated from './screenshots.generated.json';
 /**
  * @typedef {Object} ProjectDetails
  * @property {string} [client]
- * @property {number} [year]
  * @property {string[]} [technologies]
+ * @property {string} [role]
+ * @property {string} [kind]
+ * @property {string} [brief]
+ * @property {string} [approach]
+ * @property {string} [built]
+ * @property {string} [outcome]
+ * @property {string[]} [capabilities]
  */
 
 /**
@@ -23,6 +29,7 @@ import generated from './screenshots.generated.json';
  * @property {string} slug
  * @property {string} url
  * @property {string} logo
+ * @property {boolean} [darkMark]
  * @property {string} summary
  * @property {ProjectDetails} [details]
  * @property {Record<string, Screenshot>} screenshots
@@ -30,6 +37,9 @@ import generated from './screenshots.generated.json';
 
 /** @type {{ generatedAt: string | null, projects: Record<string, Record<string, Screenshot>> }} */
 const manifest = generated;
+
+/** ISO-ish timestamp of the last screenshot capture, used for sitemap freshness. */
+export const lastUpdated = manifest.generatedAt;
 
 /** @type {Array<Omit<Project, 'screenshots'>>} */
 const source = rawProjects;

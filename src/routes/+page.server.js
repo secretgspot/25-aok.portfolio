@@ -1,10 +1,29 @@
 import { fail } from '@sveltejs/kit';
 import { SMTP_USER } from '$app/env/private';
+import { projects } from '#lib/projects.js';
 import { transporter } from '#lib/server/mailer.js';
 
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 3;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Remembers the last hero pick so a reload does not show the same project twice. */
+const FEATURED_COOKIE = 'aok-featured';
+
+export function load({ cookies }) {
+	const previous = cookies.get(FEATURED_COOKIE);
+	const pool = projects.filter((project) => project.slug !== previous);
+	const featured = pool[Math.floor(Math.random() * pool.length)] ?? projects[0];
+
+	cookies.set(FEATURED_COOKIE, featured.slug, {
+		path: '/',
+		httpOnly: true,
+		sameSite: 'lax',
+		maxAge: 60 * 60 * 24 * 30
+	});
+
+	return { featuredSlug: featured.slug };
+}
 
 /** @type {Map<string, number[]>} */
 const attempts = new Map();

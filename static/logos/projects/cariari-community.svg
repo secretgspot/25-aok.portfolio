@@ -1,0 +1,36 @@
+<svg width="166" height="166" viewBox="0 0 166 166" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 10">
+<circle id="Ellipse 7" cx="83" cy="82.5202" r="57.2736" stroke="url(#paint0_linear_7_25)" stroke-width="3"/>
+<path id="Union" d="M166 0C125.5 47.9769 119.5 67.6474 119.5 91.1561C93.9 105.741 84.5 147.129 83 166C81.5 147.129 72.1 105.741 46.5 91.1561C46.5 67.6474 40.5 47.9769 0 0C37.2 29.9376 70.8333 63.6493 83 76.763C95.1667 63.6493 128.8 29.9376 166 0Z" fill="url(#paint1_linear_7_25)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_7_25" x1="24.1727" y1="23.6875" x2="143.754" y2="139.226" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C49A2F"/>
+<stop offset="0.12" stop-color="#B1872D"/>
+<stop offset="0.3" stop-color="#FAF394"/>
+<stop offset="0.38" stop-color="#E5D06D"/>
+<stop offset="0.5" stop-color="#C49A2F"/>
+<stop offset="0.52" stop-color="#CEAA41"/>
+<stop offset="0.57" stop-color="#E1CA65"/>
+<stop offset="0.62" stop-color="#EFE07F"/>
+<stop offset="0.67" stop-color="#F7EE8F"/>
+<stop offset="0.7" stop-color="#FAF394"/>
+<stop offset="0.88" stop-color="#B1872D"/>
+<stop offset="1" stop-color="#C49A2F"/>
+</linearGradient>
+<linearGradient id="paint1_linear_7_25" x1="-0.075882" y1="-0.0835074" x2="168.797" y2="163.08" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C49A2F"/>
+<stop offset="0.12" stop-color="#B1872D"/>
+<stop offset="0.3" stop-color="#FAF394"/>
+<stop offset="0.38" stop-color="#E5D06D"/>
+<stop offset="0.5" stop-color="#C49A2F"/>
+<stop offset="0.52" stop-color="#CEAA41"/>
+<stop offset="0.57" stop-color="#E1CA65"/>
+<stop offset="0.62" stop-color="#EFE07F"/>
+<stop offset="0.67" stop-color="#F7EE8F"/>
+<stop offset="0.7" stop-color="#FAF394"/>
+<stop offset="0.88" stop-color="#B1872D"/>
+<stop offset="1" stop-color="#C49A2F"/>
+</linearGradient>
+</defs>
+</svg>
