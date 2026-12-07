@@ -58,8 +58,8 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 	<link rel="apple-touch-icon" href={favicon} />
-	<meta name="theme-color" content="#f4efe5" media="(prefers-color-scheme: light)" />
-	<meta name="theme-color" content="#0a0908" media="(prefers-color-scheme: dark)" />
+	<meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)" />
+	<meta name="theme-color" content="#030507" media="(prefers-color-scheme: dark)" />
 </svelte:head>
 
 <a class="skip-link" href="#main" use:sound={'tick'} use:buzz={'tick'}>Skip to content</a>
@@ -83,8 +83,8 @@
 		inset-inline-start: var(--size-3);
 		padding: var(--size-2) var(--size-3);
 		border-radius: 2px;
-		background: var(--brass);
-		color: var(--ink);
+		background: var(--accent);
+		color: var(--on-accent);
 		font-weight: 700;
 		z-index: 100;
 	}

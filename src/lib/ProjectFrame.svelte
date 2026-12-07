@@ -126,7 +126,7 @@
 		background:
 			radial-gradient(
 				circle at 50% 30%,
-				color-mix(in oklab, var(--brass) 16%, transparent),
+				color-mix(in oklab, var(--accent) 16%, transparent),
 				transparent 60%
 			),
 			var(--page-2);

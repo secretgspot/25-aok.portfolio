@@ -56,6 +56,6 @@
 	.footer-top:hover {
 		color: var(--text-1);
 		text-decoration: underline;
-		text-decoration-color: var(--brass);
+		text-decoration-color: var(--accent);
 	}
 </style>

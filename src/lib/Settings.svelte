@@ -97,7 +97,7 @@
 		margin: 0;
 		padding: 1rem;
 		border: 1px solid var(--line-strong);
-		border-block-start: 2px solid var(--brass);
+		border-block-start: 2px solid var(--accent);
 		border-radius: var(--radius-plate);
 		background: var(--page);
 		color: var(--text-1);
@@ -186,7 +186,7 @@
 	.switch input {
 		inline-size: 1.05rem;
 		block-size: 1.05rem;
-		accent-color: var(--brass);
+		accent-color: var(--accent);
 		cursor: pointer;
 	}
 

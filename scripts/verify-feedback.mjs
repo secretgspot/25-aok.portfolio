@@ -213,7 +213,7 @@ const grid = await page.evaluate(() => {
 });
 check(
 	'home: dot pattern is set',
-	/radial-gradient/.test(grid.image) && /4px 4px/.test(grid.size),
+	/radial-gradient/.test(grid.image) && /9px 9px/.test(grid.size),
 	grid.size
 );
 
@@ -313,7 +313,7 @@ check(
 	(await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark'
 );
 const darkBg = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-check('settings: dark theme paints ink', darkBg === 'rgb(10, 9, 8)', darkBg);
+check('settings: dark theme paints ink', darkBg === 'rgb(3, 5, 7)', darkBg);
 await page.locator('#site-settings input[value="system"]').check();
 await page.waitForTimeout(150);
 check(
@@ -461,7 +461,7 @@ const darkScheme = await darkPage.evaluate(() => ({
 	scheme: getComputedStyle(document.documentElement).colorScheme,
 	background: getComputedStyle(document.documentElement).backgroundColor
 }));
-check('dark: prefers-color-scheme resolves to ink', darkScheme.background === 'rgb(10, 9, 8)', JSON.stringify(darkScheme));
+check('dark: prefers-color-scheme resolves to ink', darkScheme.background === 'rgb(3, 5, 7)', JSON.stringify(darkScheme));
 await darkPage.screenshot({ path: path.join(shotsDir, 'home-dark.png') });
 
 await browser.close();

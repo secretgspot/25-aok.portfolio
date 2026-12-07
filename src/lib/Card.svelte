@@ -136,7 +136,7 @@
 		justify-content: space-between;
 		gap: var(--size-3);
 		padding-block-end: var(--size-2);
-		color: var(--brass-deep);
+		color: var(--accent-deep);
 		font-size: 0.82rem;
 		font-weight: 700;
 		font-variant-numeric: tabular-nums;
@@ -186,7 +186,7 @@
 	}
 
 	.link-arrow span {
-		color: var(--brass-deep);
+		color: var(--accent-deep);
 	}
 
 	@media (hover: hover) and (pointer: fine) {

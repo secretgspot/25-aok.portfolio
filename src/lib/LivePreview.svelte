@@ -258,7 +258,7 @@
 	}
 
 	.close-preview:hover {
-		border-color: var(--brass);
+		border-color: var(--accent);
 		color: var(--text-1);
 	}
 

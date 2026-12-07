@@ -260,8 +260,8 @@
 	input:focus-visible,
 	textarea:focus-visible {
 		outline: none;
-		border-block-end-color: var(--brass);
-		box-shadow: 0 1px 0 var(--brass);
+		border-block-end-color: var(--accent);
+		box-shadow: 0 1px 0 var(--accent);
 	}
 
 	textarea {

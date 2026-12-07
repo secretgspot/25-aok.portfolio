@@ -41,7 +41,7 @@
 	}
 
 	.status {
-		color: var(--brass-deep);
+		color: var(--accent-deep);
 		font-size: 0.9rem;
 		font-variant-numeric: tabular-nums;
 		letter-spacing: 0.1em;

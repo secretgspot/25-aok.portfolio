@@ -8,7 +8,7 @@
 <header class="site-header">
 	<div class="shell header-inner">
 		<div class="brand">
-			<Logo size={52} />
+			<Logo size={68} />
 		</div>
 
 		<div class="header-end">
@@ -79,7 +79,7 @@
 	nav a:hover {
 		color: var(--text-1);
 		text-decoration: underline;
-		text-decoration-color: var(--brass);
+		text-decoration-color: var(--accent);
 		text-decoration-thickness: 1px;
 	}
 
@@ -100,7 +100,7 @@
 	}
 
 	.settings-trigger:hover {
-		border-color: var(--brass);
+		border-color: var(--accent);
 		color: var(--text-1);
 	}
 

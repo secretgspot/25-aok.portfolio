@@ -2,8 +2,9 @@
 
 [25-aok-portfolio.vercel.app](https://25-aok-portfolio.vercel.app)
 
-A work-first portfolio built as a vitrine: warm ink, bone, and brass, with every
-project presented as a full-width plate of real screenshots and a four-part case
+A work-first portfolio built as a vitrine: near-black ink, cool paper, and a fine
+9px dot grid, with every project presented as a full-width plate of real screenshots
+and a four-part case
 study. The home hero rotates through the four builds on each load (never the same one
 twice in a row), while link previews keep Cariari Agency as the flagship. The
 136-mark logo easter egg is still here, but it is no longer the front door.

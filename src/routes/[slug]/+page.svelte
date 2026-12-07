@@ -115,7 +115,7 @@
 	}
 
 	.pager:hover .pager-title {
-		color: var(--brass-deep);
+		color: var(--accent-deep);
 	}
 
 	.pager.next {

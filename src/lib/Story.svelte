@@ -105,7 +105,7 @@
 	}
 
 	.movement-index {
-		color: var(--brass-deep);
+		color: var(--accent-deep);
 		font-size: 0.72rem;
 		font-weight: 700;
 		font-variant-numeric: tabular-nums;
@@ -179,7 +179,7 @@
 
 	.capabilities li::before {
 		content: '+';
-		color: var(--brass-deep);
+		color: var(--accent-deep);
 		font-weight: 700;
 		line-height: 1;
 	}

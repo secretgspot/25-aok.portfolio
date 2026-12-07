@@ -73,7 +73,7 @@
 <section class="hero shell">
 	<div class="hero-copy">
 		<p class="kicker">Independent design &amp; development · {site.location}</p>
-		<h1>Fast, careful websites for small businesses in Costa Rica.</h1>
+		<h1>Fast, careful websites for small businesses.</h1>
 		<p class="hero-lede">
 			I design and build the whole thing — the interface, the data, the deploy — with SvelteKit,
 			Supabase, and a bias for pages that load before you notice.
@@ -157,7 +157,7 @@
 <style>
 	.hero {
 		display: grid;
-		grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+		grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
 		gap: clamp(2rem, 5vw, 4.5rem);
 		align-items: center;
 		padding-block: clamp(3rem, 7vw, 6.5rem) clamp(3rem, 6vw, 5.5rem);
@@ -171,7 +171,7 @@
 	h1 {
 		font-size: clamp(2.75rem, 1.4rem + 5.8vw, 5.5rem);
 		line-height: 0.97;
-		max-inline-size: 13ch;
+		max-inline-size: 14ch;
 	}
 
 	.hero-lede {
@@ -247,7 +247,7 @@
 	}
 
 	.caption-number {
-		color: var(--brass-deep);
+		color: var(--accent-deep);
 		font-variant-numeric: tabular-nums;
 		font-weight: 700;
 	}
