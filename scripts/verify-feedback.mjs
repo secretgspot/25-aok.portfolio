@@ -3,8 +3,8 @@
  * Verify the Vitrine portfolio against a local preview server.
  *
  * Covers: header/logo separation, settings popover + defaults, work plates with
- * real screenshots, detail-page case study + live-preview facade, sitemap
- * freshness, responsive overflow and dark mode.
+ * real screenshots, detail-page case study + live-preview facade + optional lineage,
+ * sitemap freshness, responsive overflow and dark mode.
  *
  * Usage:
  *   npm run build
@@ -46,8 +46,11 @@ async function settleImages(page) {
 				img.complete
 					? Promise.resolve()
 					: new Promise((resolve) => {
-							img.addEventListener('load', resolve, { once: true });
-							img.addEventListener('error', resolve, { once: true });
+							const done = () => resolve();
+							img.addEventListener('load', done, { once: true });
+							img.addEventListener('error', done, { once: true });
+							// Lazy images below the fold may never be requested; do not wait forever.
+							setTimeout(done, 1500);
 						})
 			)
 		);
@@ -361,6 +364,59 @@ for (const project of projects) {
 		(await page.locator('.capabilities li').count()) >= 4,
 		String(await page.locator('.capabilities li').count())
 	);
+
+	const lineage = project.lineage;
+	if (lineage && lineage.entries.length > 1) {
+		check(
+			`${project.slug}: lineage strip has every era`,
+			(await page.locator('.lineage-entry').count()) === lineage.entries.length,
+			String(await page.locator('.lineage-entry').count())
+		);
+		// Lazy captures only load once the strip approaches the viewport.
+		await page.locator('.lineage').scrollIntoViewIfNeeded();
+		await settleImages(page);
+		const lineageImages = await page
+			.locator('.lineage img')
+			.evaluateAll((images) => images.map((image) => image.naturalWidth > 0));
+		check(
+			`${project.slug}: lineage images load`,
+			lineageImages.length > 0 && lineageImages.every(Boolean),
+			String(lineageImages.length)
+		);
+		check(
+			`${project.slug}: every era has a visual`,
+			(await page.locator('.lineage .entry-media').count()) === lineage.entries.length
+		);
+
+		const documented = lineage.entries.filter((entry) => (entry.changes?.length ?? 0) > 0).length;
+		if (documented > 0) {
+			const changeNotes = await page.locator('.lineage .entry-changes li').count();
+			check(
+				`${project.slug}: lineage documents concrete changes`,
+				changeNotes >= documented * 2,
+				String(changeNotes)
+			);
+		}
+
+		check(
+			`${project.slug}: lineage follows the case study`,
+			await page.evaluate(() => {
+				const story = document.querySelector('.story');
+				const section = document.querySelector('.lineage');
+				return Boolean(
+					story &&
+						section &&
+						story.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING
+				);
+			})
+		);
+	} else {
+		check(
+			`${project.slug}: lineage stays optional`,
+			(await page.locator('.lineage').count()) === 0
+		);
+	}
+
 	check(`${project.slug}: project index appears once`, (await page.locator('.back-index').count()) === 0);
 
 	check(`${project.slug}: screens section removed`, (await page.locator('.screens').count()) === 0);

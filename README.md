@@ -92,7 +92,67 @@ backgrounds and sit directly on the page background. `npm run normalize:logos`
 trims the transparent padding from every mark (project set and the 136 header
 variants), centers it on a square with a 4% margin, and writes it back, so the
 artwork fills its box instead of floating in empty canvas. Dates are kept out of
-project data on purpose: each build is maintained, so a hardcoded year ages it.
+project copy on purpose: each build is maintained, so a hardcoded year ages it.
+The optional lineage is the one place where real historical years belong.
+
+### Optional lineage
+
+A project can carry a `lineage` block when it has an honest older life. The
+detail route renders it after the case study and before prev/next; projects
+without the block render nothing, so it can be added later without touching the
+component:
+
+```json
+"lineage": {
+	"eyebrow": "Lineage",
+	"title": "Three eras, one promise.",
+	"intro": "The design barely moved. The engine did.",
+	"entries": [
+		{
+			"year": "2019–2020",
+			"name": "San José Pintor",
+			"platform": "Vue → Svelte + Sapper",
+			"note": "Two builds, one identity: a Vue 2 site, then a server-rendered Svelte rebuild.",
+			"changes": [
+				"2019 — AngularJS replaced by Vue 2, Vue Router, and Vuex; five routes load as lazy chunks.",
+				"2019 — A working estimator added to the home page; the quote form moved to Google Apps Script.",
+				"2020 — Vue replaced by Svelte 3 and Sapper; pages render on the server, with the locale resolved before first paint."
+			],
+			"kept": "The $5/m² starting price and the ES/EN switch.",
+			"image": "/lineage/painter/2020.webp",
+			"alt": "The 2020 San José Pintor homepage in Svelte."
+		},
+		{
+			"year": "2022",
+			"name": "Painting Cariari",
+			"platform": "SvelteKit",
+			"note": "Seven routes became one scroll page.",
+			"changes": [
+				"Residential, commercial, about, and booking folded into the home page.",
+				"The estimator moved from room dimensions to direct square metres.",
+				"The quote form became an inline section."
+			],
+			"kept": "The estimator, the quote form, and the ES/EN switch.",
+			"image": "/lineage/painter/2022.webp",
+			"alt": "The 2022 Painting Cariari homepage."
+		}
+	]
+}
+```
+
+`year`, `name`, and `platform` are required. `image` is a real capture, `mark` is
+the historical artwork, and the component falls back from image to mark to an
+oversized year, so an era without a working build or a usable capture still
+appears. `changes` is the evidence: concrete routes, features, or stack changes
+that the old repository can prove. `kept` is the one line that shows continuity.
+A `year` can be a range such as `2019–2020`; the rail stacks the two years, and
+the capture shows the later state while `changes` carries the migration. Each era
+renders as a full-width row (year and stack, capture, documentation) and collapses
+to one column below 60rem. Put past-era assets in `static/lineage/<project>/`;
+the current entry can point at the generated project screenshot, so it stays live.
+Keep screenshots as WebP captures and marks as transparent WebP. `invertOnDark` is
+only for black artwork that would vanish on ink, such as the early San José Pintor
+brush.
 
 Screenshots are **not** stored in this file — they are generated.
 

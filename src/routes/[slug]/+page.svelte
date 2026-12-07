@@ -1,5 +1,6 @@
 <script>
 	import Details from '#lib/Details.svelte';
+	import Lineage from '#lib/Lineage.svelte';
 	import LivePreview from '#lib/LivePreview.svelte';
 	import Story from '#lib/Story.svelte';
 	import { sound } from '#lib/audio.js';
@@ -63,6 +64,8 @@
 <LivePreview {project} priority />
 
 <Story {project} />
+
+<Lineage {project} />
 
 {#if prevProject || nextProject}
 	<nav class="project-nav shell" aria-label="More projects">

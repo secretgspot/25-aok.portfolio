@@ -24,6 +24,28 @@ import generated from './screenshots.generated.json';
  */
 
 /**
+ * @typedef {Object} LineageEntry
+ * @property {string} year
+ * @property {string} name
+ * @property {string} platform
+ * @property {string} [note]
+ * @property {string[]} [changes]
+ * @property {string} [kept]
+ * @property {string} [image]
+ * @property {string} [mark]
+ * @property {string} [alt]
+ * @property {boolean} [invertOnDark]
+ */
+
+/**
+ * @typedef {Object} Lineage
+ * @property {string} [eyebrow]
+ * @property {string} [title]
+ * @property {string} [intro]
+ * @property {LineageEntry[]} entries
+ */
+
+/**
  * @typedef {Object} Project
  * @property {string} title
  * @property {string} slug
@@ -32,6 +54,7 @@ import generated from './screenshots.generated.json';
  * @property {boolean} [darkMark]
  * @property {string} summary
  * @property {ProjectDetails} [details]
+ * @property {Lineage} [lineage]
  * @property {Record<string, Screenshot>} screenshots
  */
 
@@ -51,6 +74,14 @@ export const projects = source.map((project) => {
 	for (const field of REQUIRED_FIELDS) {
 		if (!/** @type {Record<string, unknown>} */ (project)[field]) {
 			throw new Error(`projects.json: "${project.slug ?? 'unknown'}" is missing "${field}"`);
+		}
+	}
+
+	for (const entry of project.lineage?.entries ?? []) {
+		if (!entry.year || !entry.name || !entry.platform) {
+			throw new Error(
+				`projects.json: "${project.slug}" has a lineage entry missing year, name, or platform`
+			);
 		}
 	}
 
