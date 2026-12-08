@@ -3,7 +3,7 @@
 		"title": "Cariari Agency",
 		"slug": "cariari-agency",
 		"url": "https://25-cariari-agency.vercel.app",
-		"logo": "/logos/projects/cariari-agency.webp",
+		"logo": "https://raw.githubusercontent.com/secretgspot/25-cariari.agency/main/static/logo/logo_minimal_gold.svg",
 		"summary": "A map-first property platform for Cariari, Costa Rica — built to list from the field and browse by location.",
 		"details": {
 			"client": "Cariari Agency",
@@ -35,7 +35,7 @@
 		"title": "Cariari Painter",
 		"slug": "cariari-pintor",
 		"url": "https://25-cariaripintor.vercel.app",
-		"logo": "/logos/projects/cariari-pintor.webp",
+		"logo": "https://raw.githubusercontent.com/secretgspot/25-cariaripintor/master/static/assets/logo.svg",
 		"summary": "A one-page painting site where the hero is a 3D house you can repaint, price, and send.",
 		"details": {
 			"client": "Cariari Painter",
@@ -107,13 +107,13 @@
 				}
 			]
 		},
-		"darkMark": true
+		"darkMark": false
 	},
 	{
 		"title": "Cariari Community",
 		"slug": "cariari-community",
 		"url": "https://25-cariari-community.vercel.app",
-		"logo": "/logos/projects/cariari-community.webp",
+		"logo": "https://raw.githubusercontent.com/secretgspot/25-cariari.community/main/static/logos/logo_basic_gold.svg",
 		"summary": "A neighbourhood hub for notices, events, lost and found, and local services — with one interaction model across all four.",
 		"details": {
 			"client": "Cariari Community",
@@ -145,7 +145,7 @@
 		"title": "Ad Agency",
 		"slug": "ad-agency",
 		"url": "https://25-ad-agency.vercel.app",
-		"logo": "/logos/projects/ad-agency.webp",
+		"logo": "https://raw.githubusercontent.com/secretgspot/25-ad.agency/main/static/logos/logo.svg",
 		"summary": "A small weighted ad server and admin for a network of local sites — one table, a few endpoints, real counts.",
 		"details": {
 			"client": "Ad Agency",

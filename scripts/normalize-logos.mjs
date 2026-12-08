@@ -14,10 +14,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const transparent = { r: 0, g: 0, b: 0, alpha: 0 };
 
-const sets = [
-	{ dir: 'static/logos', size: 256 },
-	{ dir: 'static/logos/projects', size: 256 }
-];
+const sets = [{ dir: 'static/logos', size: 256 }];
 
 /** @param {() => Promise<T>} fn @template T */
 async function withRetry(fn) {

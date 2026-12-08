@@ -64,7 +64,7 @@ the server through `$app/env/private`.
 	"title": "Cariari Agency",
 	"slug": "cariari-agency",
 	"url": "https://25-cariari-agency.vercel.app",
-	"logo": "/logos/projects/cariari-agency.webp",
+	"logo": "https://raw.githubusercontent.com/secretgspot/25-cariari.agency/main/static/logo/logo_minimal_gold.svg",
 	"darkMark": false,
 	"summary": "A map-first property platform for Cariari, Costa Rica — built to list from the field and browse by location.",
 	"details": {
@@ -87,13 +87,15 @@ useful. Keep them evidence-based; do not invent metrics or testimonials.
 `darkMark: true` lifts a project mark in dark mode when its ink would otherwise
 disappear on the page.
 
-Project logos live in `static/logos/projects/` as 256×256 WebP on transparent
-backgrounds and sit directly on the page background. `npm run normalize:logos`
-trims the transparent padding from every mark (project set and the 136 header
-variants), centers it on a square with a 4% margin, and writes it back, so the
-artwork fills its box instead of floating in empty canvas. Dates are kept out of
-project copy on purpose: each build is maintained, so a hardcoded year ages it.
-The optional lineage is the one place where real historical years belong.
+Project logos are hotlinked from each project's GitHub repository, so a logo
+update on the site reaches the portfolio without copying files into this repo.
+Point `logo` at the raw SVG from `raw.githubusercontent.com`, not the GitHub blob
+page. `npm run normalize:logos` now only handles the 136 header variants: it
+trims the transparent padding from each mark, centers it on a square with a 4%
+margin, and writes it back, so the artwork fills its box instead of floating in
+empty canvas. Dates are kept out of project copy on purpose: each build is
+maintained, so a hardcoded year ages it. The optional lineage is the one place
+where real historical years belong.
 
 ### Optional lineage
 
