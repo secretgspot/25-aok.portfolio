@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-06T00:47:53.846Z",
+	"generatedAt": "2026-12-08T04:44:45.741Z",
 	"projects": {
 		"cariari-pintor": {
 			"desktop": {
@@ -7,28 +7,28 @@
 				"avif": "/screenshots/cariari-pintor/desktop.avif",
 				"width": 1440,
 				"height": 900,
-				"alt": "Cariari Pintor — desktop view"
+				"alt": "Cariari Painter — desktop view"
 			},
 			"desktop-full": {
 				"webp": "/screenshots/cariari-pintor/desktop-full.webp",
 				"avif": "/screenshots/cariari-pintor/desktop-full.avif",
 				"width": 1200,
 				"height": 3479,
-				"alt": "Cariari Pintor — desktop full view"
+				"alt": "Cariari Painter — desktop full view"
 			},
 			"tablet": {
 				"webp": "/screenshots/cariari-pintor/tablet.webp",
 				"avif": "/screenshots/cariari-pintor/tablet.avif",
 				"width": 834,
 				"height": 1112,
-				"alt": "Cariari Pintor — tablet view"
+				"alt": "Cariari Painter — tablet view"
 			},
 			"mobile": {
 				"webp": "/screenshots/cariari-pintor/mobile.webp",
 				"avif": "/screenshots/cariari-pintor/mobile.avif",
 				"width": 390,
 				"height": 844,
-				"alt": "Cariari Pintor — mobile view"
+				"alt": "Cariari Painter — mobile view"
 			}
 		},
 		"cariari-community": {

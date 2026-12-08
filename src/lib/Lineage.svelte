@@ -21,59 +21,38 @@
 			{#each lineage.entries as entry, index (`${entry.year}-${entry.name}-${index}`)}
 				{@const years = entry.year.split(/[–—-]/)}
 				<li class="lineage-entry">
-					<div class="entry-rail">
-						<span class="entry-year" class:is-range={years.length === 2}>
-							{#if years.length === 2}
-								<span>{years[0]}</span>
-								<span class="year-rule" aria-hidden="true"></span>
-								<span class="sr-only">to</span>
-								<span>{years[1]}</span>
-							{:else}
-								{entry.year}
-							{/if}
-						</span>
-						<span class="entry-platform">{entry.platform}</span>
-					</div>
-
-					<div class="entry-media">
-						{#if entry.image}
-							<img
-								class="entry-shot"
-								src={entry.image}
-								alt={entry.alt ?? `${entry.name} in ${entry.year}`}
-								width="1280"
-								height="800"
-								loading="lazy"
-								decoding="async" />
-						{:else if entry.mark}
-							<img
-								class="entry-relic"
-								class:invert={entry.invertOnDark}
-								src={entry.mark}
-								alt={entry.alt ?? `${entry.name} mark`}
-								width="512"
-								height="512"
-								loading="lazy"
-								decoding="async" />
+					<p class={['entry-date', { 'is-range': years.length === 2 }]}>
+						{#if years.length === 2}
+							<span>{years[0]}</span>
+							<span class="year-rule" aria-hidden="true"></span>
+							<span><span class="sr-only">to </span>{years[1]}</span>
 						{:else}
-							<span class="entry-numeral" aria-hidden="true">{entry.year}</span>
+							<span>{entry.year}</span>
 						{/if}
-					</div>
+					</p>
+
+					<div class="entry-marker" aria-hidden="true"><span></span></div>
 
 					<div class="entry-body">
-						<h3>{entry.name}</h3>
+						<div class="entry-head">
+							<h3>{entry.name}</h3>
+							<p class="entry-platform">{entry.platform}</p>
+						</div>
+
 						{#if entry.note}
 							<p class="entry-note">{entry.note}</p>
 						{/if}
+
 						{#if entry.changes?.length}
 							<ul class="entry-changes">
-								{#each entry.changes as change}
+								{#each entry.changes as change (change)}
 									<li>{change}</li>
 								{/each}
 							</ul>
 						{/if}
+
 						{#if entry.kept}
-							<p class="entry-kept"><span>Kept</span> {entry.kept}</p>
+							<p class="entry-kept"><span>Carried forward</span>{entry.kept}</p>
 						{/if}
 					</div>
 				</li>
@@ -85,7 +64,7 @@
 <style>
 	.lineage {
 		border-block-start: 1px solid var(--line);
-		padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
+		padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem);
 	}
 
 	.lineage-head {
@@ -93,7 +72,7 @@
 		grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
 		gap: clamp(2.5rem, 7vw, 6rem);
 		align-items: end;
-		margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+		margin-block-end: clamp(2rem, 4vw, 3rem);
 	}
 
 	.lineage-rail {
@@ -103,7 +82,7 @@
 	}
 
 	.lineage-rail h2 {
-		max-inline-size: 14ch;
+		max-inline-size: 13ch;
 		font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
 		line-height: 1.02;
 	}
@@ -119,45 +98,181 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-	}
-
-	/* Each era is a row: year and stack, a real capture, then the documented shift. */
-	.lineage-entry {
-		display: grid;
-		grid-template-columns: 7rem minmax(0, 1.05fr) minmax(0, 0.95fr);
-		gap: clamp(1.25rem, 3vw, 3rem);
-		padding-block: clamp(1.5rem, 3vw, 2.5rem);
 		border-block-start: 1px solid var(--line-strong);
-		align-items: start;
 	}
 
-	.entry-rail {
+	.lineage-entry {
+		--pad: clamp(1.75rem, 3.2vw, 2.75rem);
+		--dot-y: calc(var(--pad) + 0.78rem);
 		display: grid;
-		gap: 0.4rem;
-		align-content: start;
+		grid-template-columns: minmax(4.25rem, 5.5rem) 2.25rem minmax(0, 1fr);
+		grid-template-areas: 'date marker body';
+		border-block-start: 1px solid var(--line);
 	}
 
-	.entry-year {
+	.lineage-entry:first-child {
+		border-block-start: 0;
+	}
+
+	.entry-date {
+		grid-area: date;
+		padding-block: var(--pad);
 		color: var(--text-1);
 		font-family: var(--font-display);
-		font-size: clamp(1.55rem, 1.2rem + 1vw, 2.1rem);
+		font-size: clamp(1.05rem, 0.95rem + 0.55vw, 1.42rem);
 		font-variant-numeric: tabular-nums;
-		line-height: 1;
+		line-height: 1.15;
+		text-align: end;
 	}
 
-	/* A range stacks its two years so the rail stays narrow. */
-	.entry-year.is-range {
+	.entry-date.is-range {
 		display: grid;
-		justify-items: start;
-		gap: 0.08em;
-		line-height: 1.05;
+		align-content: start;
+		justify-items: end;
+		gap: 0.1em;
+	}
+
+	.lineage-entry:last-child .entry-date {
+		font-style: italic;
 	}
 
 	.year-rule {
-		inline-size: 1.15em;
+		inline-size: 0.9em;
 		block-size: 1px;
-		margin-block: 0.16em;
+		margin-block: 0.2em;
 		background: var(--line-strong);
+	}
+
+	/* The rule is one continuous line; each marker column draws its own segment. */
+	.entry-marker {
+		position: relative;
+		grid-area: marker;
+		align-self: stretch;
+	}
+
+	.entry-marker::before {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 50%;
+		inline-size: 1px;
+		background: var(--line);
+		translate: -50% 0;
+		content: '';
+	}
+
+	.lineage-entry:first-child .entry-marker::before {
+		inset-block-start: var(--dot-y);
+	}
+
+	.lineage-entry:last-child .entry-marker::before {
+		inset-block-end: calc(100% - var(--dot-y));
+	}
+
+	.entry-marker > span {
+		position: absolute;
+		inset-block-start: var(--dot-y);
+		inset-inline-start: 50%;
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		border: 1px solid var(--accent-deep);
+		border-radius: 50%;
+		background: var(--page);
+		box-shadow: 0 0 0 4px var(--page);
+		translate: -50% -50%;
+	}
+
+	.lineage-entry:last-child .entry-marker > span {
+		border-color: var(--text-1);
+		background: var(--text-1);
+	}
+
+	.entry-body {
+		display: grid;
+		gap: 0.9rem;
+		align-content: start;
+		grid-area: body;
+		padding-block: var(--pad);
+		padding-inline-start: clamp(0.75rem, 2vw, 1.5rem);
+	}
+
+	.entry-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.9rem;
+	}
+
+	.entry-head h3 {
+		font-family: var(--font-display);
+		font-size: clamp(1.5rem, 1.2rem + 1vw, 2.05rem);
+		font-weight: 500;
+		letter-spacing: -0.01em;
+		line-height: 1.08;
+	}
+
+	.entry-platform {
+		color: var(--text-2);
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		line-height: 1.4;
+		text-transform: uppercase;
+	}
+
+	.entry-note {
+		max-inline-size: 60ch;
+		color: var(--text-1);
+		font-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.14rem);
+		line-height: 1.6;
+	}
+
+	.entry-changes {
+		display: grid;
+		gap: 0.55rem;
+		max-inline-size: 66ch;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.entry-changes li {
+		position: relative;
+		padding-inline-start: 1.1rem;
+		color: var(--text-2);
+		font-size: 0.92rem;
+		line-height: 1.6;
+	}
+
+	.entry-changes li::before {
+		position: absolute;
+		inset-block-start: 0.7em;
+		inset-inline-start: 0;
+		inline-size: 0.55rem;
+		block-size: 1px;
+		background: var(--accent-deep);
+		content: '';
+	}
+
+	.entry-kept {
+		display: grid;
+		grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+		align-items: baseline;
+		gap: 0.35rem 1rem;
+		max-inline-size: 66ch;
+		margin-block-start: 0.2rem;
+		padding-block-start: 0.8rem;
+		border-block-start: 1px solid var(--line);
+		color: var(--text-2);
+		font-size: 0.9rem;
+		line-height: 1.55;
+	}
+
+	.entry-kept span {
+		color: var(--text-1);
+		font-size: 0.66rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
 	}
 
 	.sr-only {
@@ -167,156 +282,6 @@
 		overflow: hidden;
 		clip-path: inset(50%);
 		white-space: nowrap;
-	}
-
-	.entry-platform {
-		color: var(--text-2);
-		font-size: 0.66rem;
-		font-weight: 600;
-		letter-spacing: 0.1em;
-		line-height: 1.45;
-		text-transform: uppercase;
-	}
-
-	.entry-media {
-		position: relative;
-		overflow: hidden;
-		aspect-ratio: 16 / 10;
-		border: 1px solid var(--line);
-		background: var(--page-2);
-	}
-
-	.entry-shot,
-	.entry-relic {
-		position: absolute;
-		inset: 0;
-		inline-size: 100%;
-		block-size: 100%;
-	}
-
-	.entry-shot {
-		object-fit: cover;
-		object-position: top center;
-	}
-
-	.entry-relic {
-		padding: 12%;
-		object-fit: contain;
-	}
-
-	.entry-numeral {
-		position: absolute;
-		inset: 0;
-		display: grid;
-		place-items: center;
-		color: var(--line-strong);
-		font-family: var(--font-display);
-		font-size: clamp(3rem, 8vw, 5rem);
-		line-height: 1;
-	}
-
-	.entry-body {
-		display: grid;
-		gap: 0.8rem;
-		align-content: start;
-	}
-
-	.entry-body h3 {
-		font-family: var(--font-display);
-		font-size: clamp(1.45rem, 1.15rem + 1vw, 2rem);
-		line-height: 1.05;
-	}
-
-	.entry-note {
-		max-inline-size: 46ch;
-		color: var(--text-2);
-		font-size: 0.94rem;
-		line-height: 1.55;
-	}
-
-	.entry-changes {
-		display: grid;
-		gap: 0.5rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.entry-changes li {
-		position: relative;
-		padding-inline-start: 0.95rem;
-		color: var(--text-2);
-		font-size: 0.84rem;
-		line-height: 1.5;
-	}
-
-	.entry-changes li::before {
-		position: absolute;
-		inset-block-start: 0.58em;
-		inset-inline-start: 0;
-		inline-size: 4px;
-		block-size: 4px;
-		background: var(--accent-deep);
-		content: '';
-	}
-
-	.entry-kept {
-		margin-block-start: 0.1rem;
-		padding-block-start: 0.7rem;
-		border-block-start: 1px solid var(--line);
-		color: var(--text-2);
-		font-size: 0.8rem;
-		line-height: 1.5;
-	}
-
-	.entry-kept span {
-		margin-inline-end: 0.4rem;
-		color: var(--text-1);
-		font-size: 0.64rem;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-	}
-
-	/* The early brush marks are black; invert their lightness on ink, keep the flag. */
-	@media (prefers-color-scheme: dark) {
-		:global(:root:not([data-theme='light'])) .invert {
-			filter: invert(1) hue-rotate(180deg);
-		}
-	}
-
-	:global(:root[data-theme='dark']) .invert {
-		filter: invert(1) hue-rotate(180deg);
-	}
-
-	@media (max-width: 60rem) {
-		.lineage-entry {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 1.25rem;
-		}
-
-		.entry-rail {
-			display: flex;
-			align-items: baseline;
-			justify-content: space-between;
-			gap: 1rem;
-		}
-
-		.entry-year.is-range {
-			display: flex;
-			align-items: center;
-			gap: 0.4em;
-		}
-
-		.year-rule {
-			inline-size: 0.65em;
-			margin-block: 0;
-		}
-
-		.entry-media,
-		.entry-body {
-			grid-column: 1;
-		}
 	}
 
 	@media (max-width: 52rem) {
@@ -332,15 +297,52 @@
 		.lineage-intro {
 			max-inline-size: 60ch;
 		}
-	}
 
-	@media (max-width: 40rem) {
 		.lineage-entry {
-			gap: 1rem;
+			--pad: 1.6rem;
+			--dot-y: calc(var(--pad) + 0.5rem);
+			grid-template-columns: 1.4rem minmax(0, 1fr);
+			grid-template-areas:
+				'marker date'
+				'marker body';
+			row-gap: 0.35rem;
 		}
 
-		.entry-year {
-			font-size: 1.5rem;
+		.entry-date {
+			padding-block: var(--pad) 0;
+			font-size: 1.15rem;
+			text-align: start;
+		}
+
+		.entry-date.is-range {
+			display: flex;
+			align-items: center;
+			gap: 0.4em;
+		}
+
+		.year-rule {
+			inline-size: 0.65em;
+			margin-block: 0;
+		}
+
+		.entry-body {
+			padding-block: 0.1rem var(--pad);
+			padding-inline-start: 0;
+		}
+
+		.entry-kept {
+			grid-template-columns: 1fr;
+			gap: 0.3rem;
+		}
+	}
+
+	@media (max-width: 30rem) {
+		.entry-note {
+			font-size: 1rem;
+		}
+
+		.entry-changes li {
+			font-size: 0.88rem;
 		}
 	}
 </style>

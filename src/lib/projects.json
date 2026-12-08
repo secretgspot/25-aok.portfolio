@@ -63,51 +63,47 @@
 		},
 		"lineage": {
 			"eyebrow": "Lineage",
-			"title": "Three eras, one promise.",
-			"intro": "San José Pintor became Painting Cariari, then Cariari Painter. The Vue and Sapper years share one entry because the design barely moved; the rebuild was mostly the framework. The 2017 AngularJS original has no usable capture. The stack, the page count, and what a visitor could do kept changing. The promise did not: I paint, you relax.",
+			"title": "The same promise, rebuilt.",
+			"intro": "Every version of this site had the same job: show the finish, name a price, and start the conversation. The tools got better; the job never changed.",
 			"entries": [
 				{
 					"year": "2019–2020",
 					"name": "San José Pintor",
 					"platform": "Vue → Svelte + Sapper",
-					"note": "Two builds, one identity: a Vue 2 single-page site, then a server-rendered Svelte rebuild. The layout barely moved; the engine underneath did.",
+					"note": "The first rebuild stopped describing the work and started pricing it. A visitor could size a room, choose a surface, and see a number before calling.",
 					"changes": [
-						"2019 — AngularJS and Angular Material replaced by Vue 2, Vue Router, and Vuex. Powerwash, contact, privacy, and terms became their own pages, with five secondary routes loading as lazy chunks. The FAQ page disappeared.",
-						"2019 — An estimator arrived on the home page: room dimensions, surface type, coats, quality, paint volume, and a colones or dollar total. The quote form moved from a PHP endpoint to Google Apps Script with a honeypot.",
-						"2020 — Vue replaced by Svelte 3 and Sapper; pages render on the server, and the locale is resolved from a cookie or Accept-Language before first paint.",
-						"2020 — The press strip left the home page; powerwash moved into the commercial page, contact into the about page, leaving seven routes."
+						"An estimator replaced “call for a quote”: room size, surface, coats, and paint quality produced a total in colones or dollars.",
+						"Spanish and English could be switched in place, without sending a visitor to a separate copy of the site.",
+						"Server rendering put the copy in the HTML, so search engines and slow phones got it without waiting for a script.",
+						"The 2020 rebuild changed the engine from Vue to Svelte and Sapper without asking visitors to relearn a thing."
 					],
-					"kept": "The $5/m² starting price, the ES/EN switch, the estimator, and the free-estimate promise.",
-					"image": "/lineage/painter/2020.webp",
-					"alt": "The 2020 San José Pintor homepage in Svelte, with the We paint. You relax. hero."
+					"kept": "The free estimate, the $5/m² starting price, and the ES/EN switch."
 				},
 				{
 					"year": "2022",
 					"name": "Painting Cariari",
 					"platform": "SvelteKit",
-					"note": "Rebrand and compression: seven routes became one scroll page, with a new painter character and a house motif.",
+					"note": "A rebrand and a compression: the site stopped acting like a brochure with seven doors and became one page a homeowner could finish.",
 					"changes": [
-						"Residential, commercial, about, and booking folded into sections on `/`; privacy and terms merged into one page.",
-						"Estimator rebuilt around direct square metres, surface type, and paint quality, with paint volume and a colones or dollar total.",
-						"Added a rotating outline-house hero, scroll-triggered sections, and an inline quote form; ES/EN messages are precompiled at build time."
+						"Residential, commercial, and booking copy merged into one scroll, so services could be compared without changing pages.",
+						"The estimator was cut back to what a painter needs to quote: area, surface, and paint quality.",
+						"A hand-drawn painter and an outline house gave the rebrand a face of its own.",
+						"The quote form moved inline, to the end of the same scroll where the decision was made."
 					],
-					"kept": "The estimator, the quote form, the $5/m² price, and the ES/EN switch.",
-					"image": "/lineage/painter/2022.webp",
-					"alt": "The 2022 Painting Cariari homepage with the I paint. You relax. hero and painter illustration."
+					"kept": "The estimator, the price, the bilingual pages, and the free-estimate promise."
 				},
 				{
 					"year": "Now",
 					"name": "Cariari Painter",
 					"platform": "SvelteKit + Three.js",
-					"note": "The illustration became a tool: a 3D house you can repaint, price, and send.",
+					"note": "The illustration became the instrument. Instead of showing a painted house, the page lets visitors paint their own and carry that design into the quote.",
 					"changes": [
-						"Static hero replaced by a Three.js house: six palette swatches, an area slider, a custom paint shader, and a design saved locally or restored from a URL.",
-						"Spanish is the default locale; Paraglide compiles the ES/EN messages and Nodemailer sends the enquiry.",
-						"The scene renders on demand, lowers shadows and DPR on phones, falls back to CSS without WebGL, and freezes under reduced motion; the form adds a honeypot and a two-second time trap."
+						"A 3D house now anchors the hero: choose a surface, try six colours, and watch the finish change on the walls.",
+						"The design survives a reload, saved locally or restored from a URL, so a visitor can leave and return to the same house.",
+						"Spanish is the default, English is one switch away, and the enquiry form quietly filters bots before a message reaches the inbox.",
+						"The house holds up on weak hardware: lighter shadows on phones, a CSS backdrop without WebGL, and a still frame under reduced motion."
 					],
-					"kept": "The single-page structure, the estimator, and the promise: I paint, you relax.",
-					"image": "/screenshots/cariari-pintor/desktop.webp",
-					"alt": "The current Cariari Painter homepage with its 3D repaintable house hero."
+					"kept": "The single page, the estimator, the price, and the promise: I paint, you relax."
 				}
 			]
 		},

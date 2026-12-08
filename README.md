@@ -105,54 +105,46 @@ component:
 ```json
 "lineage": {
 	"eyebrow": "Lineage",
-	"title": "Three eras, one promise.",
-	"intro": "The design barely moved. The engine did.",
+	"title": "The same promise, rebuilt.",
+	"intro": "Every version had the same job. The tools got better.",
 	"entries": [
 		{
 			"year": "2019–2020",
 			"name": "San José Pintor",
 			"platform": "Vue → Svelte + Sapper",
-			"note": "Two builds, one identity: a Vue 2 site, then a server-rendered Svelte rebuild.",
+			"note": "The rebuild stopped describing the work and started pricing it.",
 			"changes": [
-				"2019 — AngularJS replaced by Vue 2, Vue Router, and Vuex; five routes load as lazy chunks.",
-				"2019 — A working estimator added to the home page; the quote form moved to Google Apps Script.",
-				"2020 — Vue replaced by Svelte 3 and Sapper; pages render on the server, with the locale resolved before first paint."
+				"An estimator replaced “call for a quote” with a live total in colones or dollars.",
+				"Spanish and English could be switched in place.",
+				"Server rendering put the copy in the HTML before a script ran."
 			],
-			"kept": "The $5/m² starting price and the ES/EN switch.",
-			"image": "/lineage/painter/2020.webp",
-			"alt": "The 2020 San José Pintor homepage in Svelte."
+			"kept": "The free estimate, the $5/m² starting price, and the ES/EN switch."
 		},
 		{
 			"year": "2022",
 			"name": "Painting Cariari",
 			"platform": "SvelteKit",
-			"note": "Seven routes became one scroll page.",
+			"note": "Seven routes became one page a homeowner could finish.",
 			"changes": [
-				"Residential, commercial, about, and booking folded into the home page.",
-				"The estimator moved from room dimensions to direct square metres.",
-				"The quote form became an inline section."
+				"Residential, commercial, and booking copy merged into one scroll.",
+				"The estimator was cut back to area, surface, and paint quality.",
+				"The quote form moved inline, at the end of the same scroll."
 			],
-			"kept": "The estimator, the quote form, and the ES/EN switch.",
-			"image": "/lineage/painter/2022.webp",
-			"alt": "The 2022 Painting Cariari homepage."
+			"kept": "The estimator, the price, and the bilingual pages."
 		}
 	]
 }
 ```
 
-`year`, `name`, and `platform` are required. `image` is a real capture, `mark` is
-the historical artwork, and the component falls back from image to mark to an
-oversized year, so an era without a working build or a usable capture still
-appears. `changes` is the evidence: concrete routes, features, or stack changes
-that the old repository can prove. `kept` is the one line that shows continuity.
-A `year` can be a range such as `2019–2020`; the rail stacks the two years, and
-the capture shows the later state while `changes` carries the migration. Each era
-renders as a full-width row (year and stack, capture, documentation) and collapses
-to one column below 60rem. Put past-era assets in `static/lineage/<project>/`;
-the current entry can point at the generated project screenshot, so it stays live.
-Keep screenshots as WebP captures and marks as transparent WebP. `invertOnDark` is
-only for black artwork that would vanish on ink, such as the early San José Pintor
-brush.
+`year`, `name`, and `platform` are required. `note` is the one-sentence shift;
+`changes` is the evidence — concrete product, content, or stack changes that the
+old repository can prove; `kept` is the line that shows continuity. A `year` can
+be a range such as `2019–2020`, and the date column stacks the two years. The
+component is deliberately text-only: a date in the margin, a marker on a hairline
+rule, then the name, stack, narrative, documented changes, and what carried
+forward. It collapses to a single column below 52rem. Keep the timeline
+typographic — no captures or logos — and let the case study carry the current
+visuals.
 
 Screenshots are **not** stored in this file — they are generated.
 

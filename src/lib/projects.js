@@ -31,10 +31,6 @@ import generated from './screenshots.generated.json';
  * @property {string} [note]
  * @property {string[]} [changes]
  * @property {string} [kept]
- * @property {string} [image]
- * @property {string} [mark]
- * @property {string} [alt]
- * @property {boolean} [invertOnDark]
  */
 
 /**

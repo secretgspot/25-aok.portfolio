@@ -409,24 +409,21 @@ for (const project of projects) {
 	const lineage = project.lineage;
 	if (lineage && lineage.entries.length > 1) {
 		check(
-			`${project.slug}: lineage strip has every era`,
+			`${project.slug}: lineage timeline has every era`,
 			(await page.locator('.lineage-entry').count()) === lineage.entries.length,
 			String(await page.locator('.lineage-entry').count())
 		);
-		// Lazy captures only load once the strip approaches the viewport.
+
 		await page.locator('.lineage').scrollIntoViewIfNeeded();
-		await settleImages(page);
-		const lineageImages = await page
-			.locator('.lineage img')
-			.evaluateAll((images) => images.map((image) => image.naturalWidth > 0));
 		check(
-			`${project.slug}: lineage images load`,
-			lineageImages.length > 0 && lineageImages.every(Boolean),
-			String(lineageImages.length)
+			`${project.slug}: lineage is text only`,
+			(await page.locator('.lineage img').count()) === 0 &&
+				(await page.locator('.lineage .entry-media').count()) === 0
 		);
 		check(
-			`${project.slug}: every era has a visual`,
-			(await page.locator('.lineage .entry-media').count()) === lineage.entries.length
+			`${project.slug}: every era is named with its stack`,
+			(await page.locator('.lineage .entry-head h3').count()) === lineage.entries.length &&
+				(await page.locator('.lineage .entry-platform').count()) === lineage.entries.length
 		);
 
 		const documented = lineage.entries.filter((entry) => (entry.changes?.length ?? 0) > 0).length;
