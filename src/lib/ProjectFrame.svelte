@@ -96,6 +96,8 @@
 		block-size: auto;
 		object-fit: cover;
 		object-position: top center;
+		scale: var(--shot-zoom, 1);
+		transition: scale 0.45s var(--ease-out-3);
 	}
 
 	.phone {
@@ -140,6 +142,12 @@
 			inline-size: 24%;
 			border-width: 3px;
 			border-radius: 9px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.screen :global(img) {
+			transition: none;
 		}
 	}
 </style>

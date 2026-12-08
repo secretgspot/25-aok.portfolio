@@ -80,9 +80,6 @@
 		<p class="plate-summary">{project.summary}</p>
 
 		<div class="plate-foot">
-			<span class="tech">
-				{details.technologies?.join(' · ') ?? 'Web build'}
-			</span>
 			<span class="link-arrow">View case study <span aria-hidden="true">→</span></span>
 		</div>
 	</div>
@@ -94,7 +91,6 @@
 		grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
 		gap: clamp(2rem, 6vw, 5.5rem);
 		align-items: center;
-		padding-block: clamp(2.75rem, 6vw, 5.5rem);
 		color: inherit;
 		text-decoration: none;
 	}
@@ -105,7 +101,6 @@
 
 	.plate-frame {
 		position: relative;
-		transition: translate 0.35s var(--ease-out-3);
 	}
 
 	/* The spotlight follows the pointer instead of tilting the card. */
@@ -168,16 +163,10 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: end;
-		justify-content: space-between;
+		justify-content: flex-end;
 		gap: var(--size-3);
 		margin-block-start: var(--size-2);
 		padding-block-start: var(--size-3);
-	}
-
-	.tech {
-		color: var(--text-2);
-		font-size: 0.85rem;
-		letter-spacing: 0.02em;
 	}
 
 	.link-arrow {
@@ -190,8 +179,8 @@
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		.plate:hover .plate-frame {
-			translate: 0 -5px;
+		.plate:hover {
+			--shot-zoom: 1.03;
 		}
 
 		.plate:hover .plate-frame::after {

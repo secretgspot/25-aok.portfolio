@@ -32,7 +32,7 @@
 		description: site.description,
 		areaServed: { '@type': 'Country', name: 'Costa Rica' },
 		address: { '@type': 'PostalAddress', addressLocality: 'Cariari', addressCountry: 'CR' },
-		knowsAbout: ['SvelteKit', 'Supabase', 'PostgreSQL', 'Web design', 'Web development'],
+		knowsAbout: ['Web design', 'Web development', 'Accessibility', 'Performance', 'Internal tools'],
 		hasOfferCatalog: {
 			'@type': 'OfferCatalog',
 			name: 'Selected work',
@@ -75,8 +75,8 @@
 		<p class="kicker">Independent design &amp; development · {site.location}</p>
 		<h1>Fast, careful websites for small businesses.</h1>
 		<p class="hero-lede">
-			I design and build the whole thing — the interface, the data, the deploy — with SvelteKit,
-			Supabase, and a bias for pages that load before you notice.
+			I design and build the whole thing — the interface, the data, the deploy — with a bias for
+			pages that load before you notice.
 		</p>
 		<div class="hero-actions">
 			<a class="btn" href="#work" use:sound={'swipe'} use:buzz={'swipe'}>See the work</a>
@@ -116,7 +116,6 @@
 			<p class="kicker">Selected work</p>
 			<h2 id="work-title">Selected builds.</h2>
 		</div>
-		<p class="section-note">SvelteKit · Supabase · Drizzle</p>
 	</header>
 
 	<ol class="plates">
@@ -140,15 +139,9 @@
 		</p>
 		<p>
 			I care about fast pages, accessible interfaces, and systems a small team can actually
-			maintain. I design in the browser, build with SvelteKit and Supabase, and ship to Vercel.
+			maintain. I design in the browser and build the whole stack — the tools change with the
+			job, the standards don't.
 		</p>
-
-		<dl class="skills">
-			<div><dt>Build</dt><dd>SvelteKit · Svelte 5 · Vite</dd></div>
-			<div><dt>Data</dt><dd>Supabase · Postgres · Drizzle</dd></div>
-			<div><dt>Craft</dt><dd>Design systems · accessibility · performance</dd></div>
-			<div><dt>Ship</dt><dd>Vercel · GitHub Actions · Playwright</dd></div>
-		</dl>
 	</div>
 </section>
 
@@ -266,6 +259,11 @@
 		list-style: none;
 	}
 
+	/* Row spacing lives on the list item, outside the link's hit area. */
+	.plates li {
+		padding-block: clamp(2.75rem, 6vw, 5.5rem);
+	}
+
 	.about {
 		display: grid;
 		grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
@@ -292,33 +290,6 @@
 	.about-copy p {
 		color: var(--text-2);
 		font-size: 1.05rem;
-	}
-
-	.skills {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: var(--size-5);
-		margin: var(--size-3) 0 0;
-	}
-
-	.skills div {
-		display: grid;
-		grid-template-columns: 4.5rem minmax(0, 1fr);
-		gap: var(--size-2);
-		align-items: baseline;
-		padding-block: 0.7rem;
-	}
-
-	dt {
-		color: var(--text-2);
-		font-size: 0.76rem;
-		font-variant-caps: all-small-caps;
-		letter-spacing: 0.06em;
-	}
-
-	dd {
-		margin: 0;
-		font-size: 0.9rem;
 	}
 
 	/* One orchestrated entrance, then quiet. */
@@ -370,10 +341,6 @@
 	}
 
 	@media (max-width: 36rem) {
-		.skills {
-			grid-template-columns: 1fr;
-		}
-
 		.hero-actions .btn {
 			flex: 1 1 auto;
 		}

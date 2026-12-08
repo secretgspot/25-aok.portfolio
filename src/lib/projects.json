@@ -72,7 +72,7 @@
 					"platform": "Vue → Svelte + Sapper",
 					"note": "Two builds, one identity: a Vue 2 single-page site, then a server-rendered Svelte rebuild. The layout barely moved; the engine underneath did.",
 					"changes": [
-						"2019 — AngularJS and Angular Material replaced by Vue 2, Vue Router, and Vuex; five routes load as lazy chunks, and the FAQ page disappeared.",
+						"2019 — AngularJS and Angular Material replaced by Vue 2, Vue Router, and Vuex. Powerwash, contact, privacy, and terms became their own pages, with five secondary routes loading as lazy chunks. The FAQ page disappeared.",
 						"2019 — An estimator arrived on the home page: room dimensions, surface type, coats, quality, paint volume, and a colones or dollar total. The quote form moved from a PHP endpoint to Google Apps Script with a honeypot.",
 						"2020 — Vue replaced by Svelte 3 and Sapper; pages render on the server, and the locale is resolved from a cookie or Accept-Language before first paint.",
 						"2020 — The press strip left the home page; powerwash moved into the commercial page, contact into the about page, leaving seven routes."

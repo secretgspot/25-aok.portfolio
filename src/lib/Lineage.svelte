@@ -19,7 +19,7 @@
 
 		<ol class="lineage-track">
 			{#each lineage.entries as entry, index (`${entry.year}-${entry.name}-${index}`)}
-				{@const years = entry.year.split(/[–—]/)}
+				{@const years = entry.year.split(/[–—-]/)}
 				<li class="lineage-entry">
 					<div class="entry-rail">
 						<span class="entry-year" class:is-range={years.length === 2}>

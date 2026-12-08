@@ -165,6 +165,20 @@ check(
 );
 const plateText = await page.locator('.plates').innerText();
 check('home: no hardcoded project year', !/\b20\d{2}\b/.test(plateText));
+check('home: cards omit the tech stack', (await page.locator('.plates .tech').count()) === 0);
+
+const homeCopy = [
+	await page.locator('.hero-lede').innerText(),
+	await page.locator('.about-copy').innerText(),
+	plateText
+].join(' ');
+const metaDescription = (await page.locator('meta[name="description"]').getAttribute('content')) ?? '';
+check(
+	'home: stack names are confined to case studies',
+	!/(SvelteKit|Svelte|Supabase|Drizzle|PostgreSQL|Postgres|Vercel|Playwright|Vite)\b/.test(
+		`${homeCopy} ${metaDescription}`
+	)
+);
 
 const trigger = page.locator('.settings-trigger[popovertarget="site-settings"]');
 check('home: separate settings trigger exists', (await trigger.count()) === 1);
@@ -258,6 +272,23 @@ await firstPlate.scrollIntoViewIfNeeded();
 await page.waitForTimeout(300);
 const box = await firstPlate.boundingBox();
 if (box) {
+	const rowBox = await firstPlate.evaluate((el) => {
+		const row = el.closest('li');
+		const rect = row.getBoundingClientRect();
+		return { x: rect.x, y: rect.y, width: rect.width };
+	});
+	const gutter = await page.evaluate(
+		([x, y]) => {
+			const el = document.elementFromPoint(x, y);
+			return {
+				insidePlate: Boolean(el?.closest('.plate')),
+				cursor: el ? getComputedStyle(el).cursor : ''
+			};
+		},
+		[Math.round(rowBox.x + rowBox.width / 2), Math.round(rowBox.y + 12)]
+	);
+	check('home: space between plates is not a click target', !gutter.insidePlate && gutter.cursor !== 'pointer');
+
 	await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.25);
 	await page.waitForTimeout(350);
 	const spotlight = await firstPlate.evaluate((el) => ({
@@ -267,6 +298,16 @@ if (box) {
 	}));
 	check('home: pointer sets spotlight position', spotlight.mx !== '' && spotlight.my !== '', `${spotlight.mx}, ${spotlight.my}`);
 	check('home: spotlight fades in', parseFloat(spotlight.opacity) > 0.5, spotlight.opacity);
+
+	const hover = await firstPlate.evaluate((el) => ({
+		frame: getComputedStyle(el.querySelector('.plate-frame')).scale,
+		shot: getComputedStyle(el.querySelector('.plate-frame .screen img')).scale
+	}));
+	check(
+		'home: screenshot zooms inside the frame on hover',
+		parseFloat(hover.shot) > 1 && (hover.frame === 'none' || parseFloat(hover.frame) === 1),
+		`frame ${hover.frame}, shot ${hover.shot}`
+	);
 	await page.mouse.move(box.x + box.width / 2, box.y - 80);
 	await page.waitForTimeout(350);
 	const cleared = await firstPlate.evaluate((el) => el.style.getPropertyValue('--mx'));
