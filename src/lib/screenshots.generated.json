@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-08T04:44:45.741Z",
+	"generatedAt": "2026-12-15T00:57:39.423Z",
 	"projects": {
 		"cariari-pintor": {
 			"desktop": {
@@ -13,7 +13,7 @@
 				"webp": "/screenshots/cariari-pintor/desktop-full.webp",
 				"avif": "/screenshots/cariari-pintor/desktop-full.avif",
 				"width": 1200,
-				"height": 3479,
+				"height": 3480,
 				"alt": "Cariari Painter — desktop full view"
 			},
 			"tablet": {
@@ -43,7 +43,7 @@
 				"webp": "/screenshots/cariari-community/desktop-full.webp",
 				"avif": "/screenshots/cariari-community/desktop-full.avif",
 				"width": 1200,
-				"height": 1569,
+				"height": 1558,
 				"alt": "Cariari Community — desktop full view"
 			},
 			"tablet": {
